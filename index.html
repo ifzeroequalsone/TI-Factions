@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoK Faction Guide</title>
+<meta name="claude:search" content="A tabbed reference for Twilight Imperium 4th Edition with the Prophecy of Kings expansion: the new mechanics, the seven new factions and the 17 original factions. Pick a faction, then switch between abilities, units, technology, leaders and play notes without scrolling. Includes an overview cheat sheet. Also known as a TI4 faction cheat sheet or board game rules reference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: faction rail on the left, one faction per screen, sub-tabs inside so nothing needs long scrolling. */
+:root {
+  --bg: #eceff4;
+  --surface: #ffffff;
+  --surface-2: #f4f6fa;
+  --ink: #141822;
+  --muted: #566074;
+  --line: #d5dae4;
+  --acc: #3b6fd4;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1117;
+    --surface: #171b25;
+    --surface-2: #1d2230;
+    --ink: #e8ebf2;
+    --muted: #9aa3b6;
+    --line: #2a3144;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1117;
+  --surface: #171b25;
+  --surface-2: #1d2230;
+  --ink: #e8ebf2;
+  --muted: #9aa3b6;
+  --line: #2a3144;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 20px;
+}
+header.top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+header.top h1 { font-family: var(--font-display); font-size: 1.6rem; margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+header.top p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+/* rail */
+nav.rail { display: flex; flex-direction: column; gap: 6px; align-self: start; position: sticky; top: 16px; }
+.rail button {
+  display: grid; grid-template-columns: 6px 1fr; gap: 12px; align-items: center;
+  text-align: left; padding: 10px 12px 10px 0; border: 1px solid var(--line);
+  background: var(--surface); border-radius: 8px; overflow: hidden; min-width: 0;
+}
+.rail button .bar { align-self: stretch; background: var(--acc); }
+.rail button .nm { font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.2; }
+.rail button .sub { display: block; font-size: 0.78rem; color: var(--muted); font-family: var(--font-body); font-weight: 400; margin-top: 1px; }
+.rail button:hover { border-color: var(--acc); }
+.rail button[aria-current="page"] { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, var(--surface)); box-shadow: 0 0 0 1px var(--acc); }
+.rail .hint { font-size: 0.75rem; color: var(--muted); margin: 6px 2px 0; }
+.rail .grp { margin: 10px 2px 0; font-family: var(--font-display); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.rail button { flex: 0 0 auto; padding-top: 11px; padding-bottom: 11px; }
+.rail button .nm { line-height: 1.25; }
+.rail button .sub { line-height: 1.3; margin-top: 3px; }
+.rail button.compact { padding-top: 10px; padding-bottom: 10px; }
+.rail button.compact .nm { font-size: 0.98rem; }
+nav.rail { max-height: calc(100vh - 32px); overflow-y: auto; padding-right: 2px; }
+
+/* main panel */
+main.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-width: 0; overflow: hidden; }
+.hero { padding: 20px 22px 16px; border-bottom: 1px solid var(--line); border-top: 5px solid var(--acc); background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 9%, var(--surface)), var(--surface)); }
+.hero h2 { font-family: var(--font-display); font-size: 1.9rem; margin: 0 0 2px; line-height: 1.15; text-wrap: balance; }
+.hero .tag { margin: 0 0 12px; color: var(--muted); max-width: 64ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.chip b { font-weight: 600; color: var(--muted); margin-right: 4px; }
+.chip.acc { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, var(--surface)); }
+
+.tabs { display: flex; gap: 2px; padding: 0 12px; border-bottom: 1px solid var(--line); overflow-x: auto; background: var(--surface-2); }
+.tabs button { background: none; border: 0; padding: 12px 14px; font-weight: 500; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; margin-bottom: -1px; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--acc); font-weight: 600; }
+
+.body { padding: 20px 22px 24px; display: grid; gap: 14px; }
+.card { border: 1px solid var(--line); border-left: 4px solid var(--acc); border-radius: 8px; padding: 14px 16px; background: var(--surface-2); }
+.card h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.1rem; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.card h3 small { font-family: var(--font-body); font-size: 0.78rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.card p { margin: 0; max-width: 72ch; }
+.card p + p { margin-top: 6px; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.stat { font-size: 0.78rem; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.stat b { color: var(--muted); font-weight: 500; margin-right: 4px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.lead { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+/* overview */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 640px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--surface-2); font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td button { background: none; border: 0; padding: 0; font-family: var(--font-display); font-weight: 600; font-size: 1rem; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--acc); }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.pick { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface-2); }
+.pick h4 { margin: 0 0 2px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-family: var(--font-display); }
+.pick p { margin: 0; font-weight: 500; }
+.note { font-size: 0.82rem; color: var(--muted); max-width: 80ch; }
+.note a { color: inherit; }
+
+@media (max-width: 820px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  nav.rail { position: static; flex-direction: row; overflow-x: auto; overflow-y: hidden; max-height: none; padding-bottom: 4px; align-items: center; }
+  .rail button { flex: 0 0 auto; padding-right: 14px; }
+  .rail button .sub, .rail .hint { display: none; }
+  .rail .grp { flex: 0 0 auto; margin: 0 2px 0 8px; white-space: nowrap; }
+  .hero { padding: 16px; }
+  .body { padding: 16px; }
+  .hero h2 { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .body { animation: fade 0.18s ease-out; }
+  @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>Prophecy of Kings Guide</h1>
+    <p>Twilight Imperium 4th Edition. New mechanics and all 24 factions, one screen each.</p>
+  </header>
+  <nav class="rail" id="rail" aria-label="Factions"></nav>
+  <main class="panel" id="panel"></main>
+</div>
+
+<script>
+const F = [
+{
+  id: "argent", name: "Argent Flight", short: "Argent", acc: "#d9780f",
+  tag: "Aggressive and political. A vote-heavy faction with a fleet that kills fighters and ignores Space Cannon.",
+  home: "Valk, Avar, Ylir", comm: 3, diff: "Medium", vibe: "Votes and fighter-killing",
+  abilities: [
+    { n: "Zeal", t: "You always vote first. When you cast at least 1 vote, you cast 1 additional vote for each player in the game, including you. In a 6-player game that is 6 extra votes." },
+    { n: "Raid Formation", t: "When your units use Anti-Fighter Barrage, each hit in excess of your opponent's fighters damages one of their ships that has Sustain Damage." }
+  ],
+  units: [
+    { n: "Quetzecoatl", k: "Flagship", s: { Cost: 8, Combat: 7, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "Other players cannot use Space Cannon against your ships in this system." },
+    { n: "Aerie Sentinel", k: "Mech", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "Does not count against capacity while transported, or while in a space area with one of your ships that has a capacity value." },
+    { n: "Strike Wing Alpha I", k: "Special unit, destroyer", s: { Cost: 1, Combat: 8, Move: 2, Capacity: 1 }, x: "Anti-Fighter Barrage 9 (x2)", t: "Your starting destroyer, with a stronger barrage than the standard destroyer." }
+  ],
+  techs: [
+    { n: "Strike Wing Alpha II", k: "Faction tech", t: "Anti-Fighter Barrage 6 (x3), cost 1, combat 7, move 2, capacity 1. Each barrage result of 9 or 10 also destroys one of your opponent's infantry in the space area of the active system." },
+    { n: "Aerie Hololattice", k: "Faction tech", t: "Other players cannot move ships through systems that contain your structures. Each planet with one or more of your structures gains Production 1 as if it were a unit." },
+    { n: "Starting technology", k: "Choose two", t: "Sarween Tools (cheaper production), Plasma Scoring (extra die on Bombardment or Space Cannon), Neural Motivator (draw 2 action cards in the status phase)." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Trilossa Aun Mirik, Scorn of Ylir", u: "Always unlocked", t: "When a player produces ground forces in a system, you may exhaust this card. That player may place those units on any planets they control in that system and any adjacent systems." },
+    { r: "Commander", n: "Trrakan Aun Zulok, Strike Wing Commander", u: "Have 6 units with Anti-Fighter Barrage, Space Cannon or Bombardment on the board", t: "When your units roll for a unit ability, you may choose one of them to roll 1 additional die." },
+    { r: "Hero", n: "Mirik Aun Sissiri, Flightmaster", u: "Have 3 scored objectives", t: "Helix Protocol: Flock Migration. Action: move any number of your ships from any systems to any systems that contain one of your command tokens and no other players' ships. This can carry ground forces and fighters up to capacity, but cannot land them. Then purge this card." }
+  ],
+  pn: [
+    { n: "Strike Wing Ambuscade", t: "When your units roll for a unit ability, choose 1 unit to roll 1 additional die. Then return this card to the Argent player." }
+  ],
+  play: "You get a political game and a combat game at once. Your extra votes make you a power broker at every agenda, and your fleet is hard to deter with defenses. Spend early turns building toward the 6 qualifying units that unlock your commander."
+},
+{
+  id: "empyrean", name: "Empyrean", short: "Empyrean", acc: "#7a5bd1",
+  tag: "Frontier explorer and kingmaker. Strong if you can deal in promissory notes and make friends quickly.",
+  home: "The Dark (nebula)", comm: 4, diff: "Medium", vibe: "Explorer and dealmaker",
+  abilities: [
+    { n: "Voidborn", t: "Nebulae do not affect your ships' movement." },
+    { n: "Aetherpassage", t: "After a player activates a system, you may allow that player to move their ships through systems that contain your ships. This is a diplomacy chip." },
+    { n: "Dark Whispers", t: "During setup, take the additional Empyrean faction promissory note, so you have two faction promissory notes." }
+  ],
+  units: [
+    { n: "Dynamo", k: "Flagship", s: { Cost: 8, Combat: 5, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "After any player's unit in this system or an adjacent system uses Sustain Damage, you may spend 2 influence to repair that unit." },
+    { n: "Watcher", k: "Mech", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "You may remove this unit from a system that contains or is adjacent to another player's units to cancel an action card that player played." }
+  ],
+  techs: [
+    { n: "Aetherstream", k: "Faction tech", t: "After you or one of your neighbors activates a system adjacent to an anomaly, you may apply +1 to the move value of all of that player's ships during this tactical action." },
+    { n: "Voidwatch", k: "Faction tech", t: "After a player moves ships into a system that contains one or more of your units, they must give you 1 promissory note from their hand, if able." },
+    { n: "Dark Energy Tap", k: "Starting technology", t: "After you perform a tactical action in a system that contains a frontier token, if you have a ship there, explore that token. Your ships can retreat into adjacent systems that contain no other players' units, even if you have no units or planets there." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Acamar, The Gift of Night", u: "Always unlocked", t: "After a player moves ships into a system that has no planets, you may exhaust this card. That player gains 1 command token." },
+    { r: "Commander", n: "Xuange, The Archivist", u: "Be neighbors with all other players", t: "After another player moves ships into a system that contains one of your command tokens, you may return that token to your reinforcements." },
+    { r: "Hero", n: "Conservator Procyon, One with the Void", u: "Have 3 scored objectives", t: "Multiverse Shift: Opening the Eye. Action: place 1 frontier token in each system with no planets that does not already have one. Then explore each frontier token in a system that contains your ships. Then purge this card." }
+  ],
+  pn: [
+    { n: "Blood Pact", t: "Action: place face up in your play area. When you and the Empyrean player cast votes for the same outcome, cast 4 additional votes for it. If you activate a system with the Empyrean's units, return it to them." },
+    { n: "Dark Pact", t: "Action: place face up in your play area. When you give the Empyrean player commodities equal to your maximum commodity value, you each gain 1 trade good. Returns to the Empyrean if you activate a system with their units." }
+  ],
+  play: "You grow through other people. Offer safe passage, trade pacts and the frontier tokens nobody else wants. You collect promissory notes through Voidwatch, so keep an eye on what each player is holding."
+},
+{
+  id: "mahact", name: "Mahact Gene-Sorcerers", short: "Mahact", acc: "#c4304f",
+  tag: "Leader thieves. You win combats to collect other players' command tokens, then use their commanders.",
+  home: "Ixth", comm: 3, diff: "Hard", vibe: "Command-token collector",
+  abilities: [
+    { n: "Edict", t: "When you win a combat, place 1 command token from your opponent's reinforcements into your fleet pool, if it does not already contain 1 of that player's tokens. Other players' tokens in your fleet pool increase your fleet limit but cannot be redistributed." },
+    { n: "Imperia", t: "While another player's command token is in your fleet pool, you can use that player's commander ability, if it is unlocked." },
+    { n: "Hubris", t: "During setup, purge your Alliance promissory note. Other players cannot give you their Alliance promissory note." }
+  ],
+  units: [
+    { n: "Arvicon Rex", k: "Flagship", s: { Cost: 8, Combat: 5, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "During combat against an opponent whose command token is not in your fleet pool, apply +2 to the results of this unit's combat rolls." },
+    { n: "Starlancer", k: "Mech", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "After a player whose command token is in your fleet pool activates this system, you may spend their token from your fleet pool to end their turn. They gain that token." },
+    { n: "Crimson Legionnaire I", k: "Special unit, infantry", s: { Cost: 1, Combat: 8 }, t: "After this unit is destroyed, gain 1 commodity or convert 1 of your commodities to a trade good." }
+  ],
+  techs: [
+    { n: "Crimson Legionnaire II", k: "Faction tech", t: "Combat 7. After this unit is destroyed, gain 1 commodity or convert 1 to a trade good, then place the unit on this card. At the start of your next turn, place each unit on this card on a planet you control in your home system." },
+    { n: "Genetic Recombination", k: "Faction tech", t: "You may exhaust this card before a player casts votes. That player must cast at least 1 vote for an outcome of your choice, or remove 1 token from their fleet pool and return it to their reinforcements." },
+    { n: "Starting technology", k: "Both", t: "Bio-Stims (ready a planet with a tech specialty, or another technology, at the end of your turn) and Predictive Intelligence (redistribute command tokens; cast 3 additional votes, exhausting the card if your outcome is not resolved)." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Jae Mir Kan, Archon of Prosperity", u: "Always unlocked", t: "When you would spend a command token on the secondary ability of a strategic action, you may exhaust this card to remove 1 of the active player's command tokens from the board and use it instead." },
+    { r: "Commander", n: "Il Na Viroset, Archon of Virtue", u: "Have 2 other factions' command tokens in your fleet pool", t: "During your tactical actions you can activate systems that contain your command tokens. If you do, return both command tokens to your reinforcements and end your turn. This works like a component action and triggers no on-activation effects." },
+    { r: "Hero", n: "Airo Shir Aur, Archon of Command", u: "Have 3 scored objectives", t: "Benediction: Pax Magnifica. Action: move all units in the space area of any system to an adjacent system that contains a different player's ships. Space combat is resolved there, and neither player can retreat or resolve abilities that would move their ships. Then purge this card." }
+  ],
+  pn: [
+    { n: "Scepter of Dominion", t: "At the start of the strategy phase, choose 1 non-home system that contains your units. Each other player with a token on the Mahact player's command sheet places a token from their reinforcements in that system. Then return this card to the Mahact player." }
+  ],
+  play: "The most complex faction here. Fighting is how you grow, so a quiet game hurts you. Track which opponents' tokens you hold, since that decides your flagship bonus and which commanders you can borrow."
+},
+{
+  id: "naaz", name: "Naaz-Rokha Alliance", short: "Naaz-Rokha", acc: "#25946a",
+  tag: "Exploration economy and a mech-heavy fleet. The easiest of the seven to read.",
+  home: "Naazir and Rokha", comm: 3, diff: "Easy", vibe: "Explore and mech up",
+  abilities: [
+    { n: "Distant Suns", t: "When you explore a planet that contains 1 of your mechs, you may draw 1 additional card. Choose 1 to resolve and discard the rest." },
+    { n: "Fabrication", t: "Action: either purge 2 of your relic fragments of the same type to gain 1 relic, or purge 1 of your relic fragments to gain 1 command token." }
+  ],
+  units: [
+    { n: "Visz El Vir", k: "Flagship", s: { Cost: 8, Combat: 9, Move: 1, Capacity: 4 }, x: "Sustain Damage", t: "Your mechs in this system roll 1 additional die during combat." },
+    { n: "Eidolon", k: "Mech", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "If this unit is in the space area of the active system at the start of a space combat, flip this card." },
+    { n: "Z-Grav Eidolon", k: "Mech, flipped side", s: { Cost: 2, Combat: 8 }, t: "While flipped, this unit is also a ship if it is in the space area of the active system. At the end of that space battle, flip this card back." }
+  ],
+  techs: [
+    { n: "Supercharge", k: "Faction tech", t: "At the start of a combat round, you may exhaust this card to apply +1 to the result of each of your units' combat rolls during that round." },
+    { n: "Pre-Fab Arcologies", k: "Faction tech", t: "After you explore a planet, ready that planet." },
+    { n: "Starting technology", k: "Both", t: "Psychoarchaeology (use tech specialties without exhausting them, and exhaust planets with specialties for 1 trade good) and AI Development Algorithm (ignore a unit-upgrade prerequisite, or cut production costs by your unit-upgrade count)." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Garv and Gunn, Plucky Archaeologists", u: "Always unlocked", t: "At the end of a player's turn, you may exhaust this card to allow that player to explore 1 of their planets." },
+    { r: "Commander", n: "Dart and Tai, Adrenaline Junkies", u: "Have mechs in 3 systems", t: "After you gain control of a planet that was controlled by another player, you may explore that planet." },
+    { r: "Hero", n: "Hesh and Prit, Architect Savants", u: "Have 3 scored objectives", t: "Perfect Synthesis: Forge Legend. Action: gain 1 relic and perform the secondary ability of up to 2 readied or unchosen strategy cards, spending command tokens from your reinforcements instead of your strategy pool. Then purge this card." }
+  ],
+  pn: [
+    { n: "Black Market Forgery", t: "Action: purge 2 of your relic fragments of the same type to gain 1 relic. Then return this card to the Naaz-Rokha player." }
+  ],
+  play: "Put mechs on planets and explore with them, since that is where Distant Suns pays. Flip your Eidolon in space fights for a strong surprise combat piece. A good first faction pick."
+},
+{
+  id: "nomad", name: "Nomad", short: "Nomad", acc: "#1d8cc4",
+  tag: "Agents and loopholes. Fast, slippery and rules-lawyer friendly.",
+  home: "Arcturus", comm: 4, diff: "Medium to hard", vibe: "Three agents and time tricks",
+  abilities: [
+    { n: "The Company", t: "During setup, take the 2 additional Nomad faction agents and place them next to your faction sheet. You have 3 agents." },
+    { n: "Future Sight", t: "During the agenda phase, after an outcome that you voted for or predicted is resolved, gain 1 trade good." }
+  ],
+  units: [
+    { n: "Memoria I", k: "Flagship", s: { Cost: 8, Combat: 7, Move: 1, Capacity: 3 }, x: "Sustain Damage, Anti-Fighter Barrage 8 (x3)", t: "You may treat this unit as if it were adjacent to systems that contain 1 or more of your mechs." },
+    { n: "Quantum Manipulator", k: "Mech", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "While this unit is in a space area during combat, you may use its Sustain Damage to cancel a hit produced against your ships in this system." }
+  ],
+  techs: [
+    { n: "Memoria II", k: "Faction tech", t: "Flagship upgrade: combat 5, move 2, capacity 6, Anti-Fighter Barrage 5 (x3), Sustain Damage. Keeps the adjacency to your mechs." },
+    { n: "Temporal Command Suite", k: "Faction tech", t: "After any player's agent becomes exhausted, you may exhaust this card to ready that agent. If you ready another player's agent, you may perform a transaction with that player." },
+    { n: "Sling Relay", k: "Starting technology", t: "Action: exhaust this card to produce 1 ship in any system that contains one of your space docks." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Artuno the Betrayer, Sumerian Overseer", u: "Always unlocked", t: "When you gain trade goods from the supply, you may exhaust this card to place an equal number of trade goods on it. When this card readies, gain the trade goods on it." },
+    { r: "Agent", n: "The Thundarian, Temporal Enigma", u: "Always unlocked", t: "After the Roll Dice step of combat, you may exhaust this card. If you do, hits are not assigned to either player's units. Return to the start of this combat round's Roll Dice step." },
+    { r: "Agent", n: "Field Marshal Mercer, Shikrai General", u: "Always unlocked", t: "At the end of a player's turn, you may exhaust this card to allow that player to remove up to 2 of their ground forces from the game board and place them on planets they control in the active system." },
+    { r: "Commander", n: "Navarch Feng, Company Shipmaster", u: "Have 1 scored secret objective", t: "When you produce, you can produce your flagship without spending resources." },
+    { r: "Hero", n: "Ahk-Syl Siven, Sole Survivor", u: "Have 3 scored objectives", t: "Probability Matrix: Time Warp. Action: place this card near the game board. Your flagship and units it transports can move out of systems that contain your command tokens during this game round. At the end of that round, purge this card." }
+  ],
+  pn: [
+    { n: "The Cavalry", t: "At the start of a space combat against a player other than the Nomad, treat 1 of your non-fighter ships as if it has the Sustain Damage ability, combat value and Anti-Fighter Barrage value of the Nomad's flagship. Return this card at the end of the combat." }
+  ],
+  play: "Your three agents give you a lot of small, well-timed interruptions. Hold them for the moment they swing a fight or a trade, and use the Thundarian to reroll a bad combat round."
+},
+{
+  id: "titans", name: "Titans of Ul", short: "Titans", acc: "#a8792b",
+  tag: "Planetary defenders. Spread sleeper tokens, then wake them into defenses.",
+  home: "Elysium", comm: 2, diff: "Easy to medium", vibe: "Turtle and expand",
+  abilities: [
+    { n: "Terragenesis", t: "After you explore a planet that does not have a sleeper token, you may place or move 1 sleeper token onto that planet." },
+    { n: "Awaken", t: "After you activate a system that contains 1 or more of your sleeper tokens, you may replace each of those tokens with 1 PDS from your reinforcements." },
+    { n: "Coalesce", t: "If your flagship or your Awaken ability places your units into the same space area or onto the same planet as another player's units, your units must participate in combat during the Space Combat or Ground Combat step." }
+  ],
+  units: [
+    { n: "Ouranos", k: "Flagship", s: { Cost: 8, Combat: 7, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "Deploy: after you activate a system that contains 1 or more of your PDS, you may replace 1 of those PDS with this unit." },
+    { n: "Hecatoncheires", k: "Mech", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "Deploy: when you would place a PDS on a planet, you may place 1 mech and 1 infantry on that planet instead." },
+    { n: "Saturn Engine I", k: "Special unit, cruiser", s: { Cost: 2, Combat: 7, Move: 2, Capacity: 1 }, t: "Your starting cruiser." },
+    { n: "Hel-Titan I", k: "Special unit, PDS", s: { Combat: 7 }, x: "Planetary Shield, Sustain Damage, Space Cannon 6, Production 1", t: "Treated as both a structure and a ground force. It cannot be transported." }
+  ],
+  techs: [
+    { n: "Saturn Engine II", k: "Faction tech", t: "Cruiser upgrade: Sustain Damage, cost 2, combat 6, move 3, capacity 2." },
+    { n: "Hel-Titan II", k: "Faction tech", t: "Combat 6, Planetary Shield, Space Cannon 5, Sustain Damage, Production 1. You may use its Space Cannon against ships adjacent to this unit's system." },
+    { n: "Antimass Deflectors", k: "Starting technology", t: "Your ships can move into and through asteroid fields. When other players' units use Space Cannon against your units, apply -1 to each die roll." },
+    { n: "Scanlink Drone Network", k: "Starting technology", t: "When you activate a system, you may explore 1 planet in that system that contains 1 or more of your units." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Tellurian, The Protector", u: "Always unlocked", t: "Before a hit would be assigned, you may exhaust this card to cancel that hit." },
+    { r: "Commander", n: "Tungstantus, The Gardener", u: "Have 5 structures on the game board", t: "When one or more of your units use Production, you may gain 1 trade good." },
+    { r: "Hero", n: "Ul the Progenitor, Elysium's Core", u: "Have 3 scored objectives", t: "Geoform: Awakening. Action: ready Elysium and attach this card to it. Its resource and influence values each increase by 3 and it gains Space Cannon 5 (x3) as if it were a unit." }
+  ],
+  pn: [
+    { n: "Terraform", t: "Action: attach this card to a non-home planet you control other than Mecatol Rex. Its resource and influence values each increase by 1 and it is treated as having all three planet traits (Cultural, Hazardous and Industrial)." }
+  ],
+  play: "Awaken turns exploration into defense. Explore, drop a sleeper, and wake it when you need a PDS. Hecatoncheires gives you a mech and an infantry for the price of a PDS, so it adds muscle to every defended planet."
+},
+{
+  id: "cabal", name: "Vuil'raith Cabal", short: "Cabal", acc: "#b3318a",
+  tag: "A capture engine with its own gravity rifts. Quietly scary until it isn't.",
+  home: "Acheron", comm: 2, diff: "Medium to hard", vibe: "Capture and rifts",
+  abilities: [
+    { n: "Devour", t: "Capture your opponent's non-structure units that are destroyed during combat." },
+    { n: "Amalgamation", t: "When you produce a unit, you may return 1 captured unit of that type to produce that unit without spending resources." },
+    { n: "Riftmeld", t: "When you research a unit upgrade technology, you may return 1 captured unit of that type to ignore all of the technology's prerequisites." }
+  ],
+  units: [
+    { n: "The Terror Between", k: "Flagship", s: { Cost: 8, Combat: 5, Move: 1, Capacity: 3 }, x: "Sustain Damage, Bombardment 5", t: "Capture all other non-structure units that are destroyed in this system, including your own." },
+    { n: "Reanimator", k: "Mech", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "When your infantry on this planet are destroyed, place them on your faction sheet. Those units are captured." },
+    { n: "Dimensional Tear I", k: "Special unit, space dock", s: {}, x: "Production 5", t: "This system is a gravity rift, and your ships do not roll for it. Up to 6 fighters in this system do not count against your ships' capacity. Place a dimensional tear token beneath this unit as a reminder." }
+  ],
+  techs: [
+    { n: "Dimensional Tear II", k: "Faction tech", t: "Space dock upgrade: up to 12 fighters in this system do not count against capacity, Production 7. The system is still a gravity rift your ships do not roll for." },
+    { n: "Vortex", k: "Faction tech", t: "Action: exhaust this card to choose another player's non-structure unit in a system adjacent to 1 or more of your space docks. Capture 1 unit of that type from that player's reinforcements." },
+    { n: "Self-Assembly Routines", k: "Starting technology", t: "After 1 or more of your units use Production, you may exhaust this card to place 1 mech from your reinforcements on a planet you control in that system. After 1 of your mechs is destroyed, gain 1 trade good." }
+  ],
+  leaders: [
+    { r: "Agent", n: "The Stillness of Stars, Oppressive Silence", u: "Always unlocked", t: "After another player replenishes commodities, you may exhaust this card to convert their commodities to trade goods and capture 1 unit from their reinforcements that has a cost equal to or lower than their commodity value." },
+    { r: "Commander", n: "That Which Molds Flesh, Grisly Abomination", u: "Have units in 3 gravity rifts", t: "When you produce fighter or infantry units, up to 2 of those units do not count against your Production limit." },
+    { r: "Hero", n: "It Feeds on Carrion, Twisted Horror", u: "Have 3 scored objectives", t: "Dimensional Anchor: Event Horizon. Action: each other player rolls a die for each of their non-fighter ships in or adjacent to a system that contains a dimensional tear. On a 1 to 3, capture that unit. Fighters and ground forces removed this way are also captured. Then purge this card." }
+  ],
+  pn: [
+    { n: "Crucible", t: "After you activate a system, your ships do not roll for gravity rifts during this movement. Apply an additional +1 to the move values of your ships that would move out of or through a gravity rift instead. Then return this card to the Vuil'raith player." }
+  ],
+  play: "Every kill feeds a stockpile you can spend on free units or to skip tech prerequisites. Your rift dock makes the area around your home a hazard for everyone else, so fight near it."
+}
+];
+
+const B = [
+{
+  id: "arborec", name: "Arborec", short: "Arborec", acc: "#3f9a4a", grp: "base",
+  tag: "A wide, early-game swarm. Infantry grow on your planets instead of coming from space docks.",
+  home: "Nestphar", comm: 3, diff: "Hard", vibe: "Infantry swarm",
+  abilities: [
+    { n: "Mitosis", t: "Your space docks cannot produce infantry. At the start of the status phase, place 1 infantry from your reinforcements on any planet you control." }
+  ],
+  units: [
+    { n: "Duha Menaimon", k: "Flagship", s: { Cost: 8, Combat: 7, Move: 1, Capacity: 5 }, x: "Sustain Damage", t: "After you activate this system, you may produce up to 5 units in this system." },
+    { n: "Letani Behemoth", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Planetary Shield, Sustain Damage, Production 2", t: "Deploy: when you would use Mitosis, you may replace 1 of your infantry with 1 mech from your reinforcements instead." },
+    { n: "Letani Warrior I", k: "Special unit, infantry", s: { Cost: 1, Combat: 8 }, x: "Production 1", t: "Your infantry carry a small amount of production." }
+  ],
+  techs: [
+    { n: "Letani Warrior II", k: "Faction tech", t: "Combat 7, Production 2. After this unit is destroyed, roll 1 die. On a 6 or greater, place the unit on this card, then at the start of your next turn place it on a planet in your home system." },
+    { n: "Bioplasmosis", k: "Faction tech", t: "At the end of the status phase, you may remove any number of infantry from planets you control and place them on 1 or more planets you control in the same or adjacent systems." },
+    { n: "Magen Defense Grid", k: "Starting technology", t: "When any player activates a system that contains 1 or more of your structures, place 1 infantry from your reinforcements with each of those structures. At the start of ground combat on a planet with your structures, produce 1 hit and assign it to one of your opponent's ground forces." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Letani Ospha, Unity Through Peace", u: "Always unlocked", t: "Action: exhaust this card and choose a player's non-fighter ship. That player may replace it with one from their reinforcements that costs up to 2 more." },
+    { r: "Commander", n: "Dirzuga Rophal, Peace Through Strength", u: "Have 12 ground forces on planets you control", t: "After another player activates a system that contains 1 or more of your units with Production, you may produce 1 unit in that system." },
+    { r: "Hero", n: "Letani Miasmiala, Strength Through Unity", u: "Have 3 scored objectives", t: "Ultrasonic Emitter: Overgrowth. Action: produce any number of units in any number of systems that contain 1 or more of your ground forces. Then purge this card." }
+  ],
+  pn: [{ n: "Stymie", t: "After another player moves ships into a system that contains 1 or more of your units, you may place 1 command token from that player's reinforcements in any non-home system. Then return this card to the Arborec player." }],
+  newPoK: "Gains Letani Ospha, Dirzuga Rophal, Letani Miasmiala and the Letani Behemoth mech. The mech plugs straight into Mitosis, so it is the main PoK upgrade to the faction. Magen Defense Grid and Stymie are shown in their Codex reissue wording.",
+  play: "Spread infantry everywhere and let your structures protect you. You are strong early and fragile if you get pinned, so spend commanders and the Behemoth to keep the swarm alive."
+},
+{
+  id: "creuss", name: "Ghosts of Creuss", short: "Creuss", acc: "#2b9d9d", grp: "base",
+  tag: "The wormhole faction. You start away from the main board and move through your own gate.",
+  home: "Creuss (Creuss Gate on the map)", comm: 4, diff: "Hard", vibe: "Wormhole master",
+  abilities: [
+    { n: "Quantum Entanglement", t: "You treat all systems that contain either an alpha or beta wormhole as adjacent to each other. Game effects cannot prevent you from using this ability." },
+    { n: "Slipstream", t: "During your tactical actions, apply +1 to the move value of each of your ships that starts its movement in your home system or in a system that contains either an alpha or beta wormhole." },
+    { n: "Creuss Gate", t: "When you create the game board, place the Creuss Gate (tile 17) where your home system would normally go. The gate is not a home system. Place your home system (tile 51) in your play area." }
+  ],
+  units: [
+    { n: "Hil Colish", k: "Flagship", s: { Cost: 8, Combat: 5, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "This ship's system contains a delta wormhole. During movement, this ship may move before or after your other ships." },
+    { n: "Icarus Drive", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "After any player activates a system, you may remove this unit from the game board to place or move a Creuss wormhole token into this system." }
+  ],
+  techs: [
+    { n: "Wormhole Generator", k: "Faction tech", t: "Action: exhaust this card to place or move a Creuss wormhole token into a system that contains a planet you control or a non-home system with no other player's ships." },
+    { n: "Dimensional Splicer", k: "Faction tech", t: "At the start of space combat in a system that contains a wormhole and 1 or more of your ships, you may produce 1 hit and assign it to 1 of your opponent's ships." },
+    { n: "Gravity Drive", k: "Starting technology", t: "After you activate a system, apply +1 to the move value of 1 of your ships during this tactical action." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Emissary Taivra, The Azure Whisper", u: "Always unlocked", t: "After a player activates a system that contains a non-delta wormhole, you may exhaust this card. That system is then adjacent to all other systems that contain a wormhole during this tactical action." },
+    { r: "Commander", n: "Sai Seravus, Gatewarden", u: "Have units in 3 systems that contain alpha or beta wormholes", t: "After your ships move, for each ship with a capacity value that moved through 1 or more wormholes, you may place 1 fighter from your reinforcements with it if it has unused capacity in the active system." },
+    { r: "Hero", n: "Riftwalker Meian, Shaleri Guardian", u: "Have 3 scored objectives", t: "Singularity Reactor: Changing the Ways. Action: swap the positions of any 2 systems that contain wormholes or your units, other than the Creuss system and the wormhole nexus. Then purge this card." }
+  ],
+  pn: [{ n: "Creuss IFF", t: "At the start of your turn during the action phase, place or move a Creuss wormhole token into a system that contains a planet you control or a non-home system with no other player's ships. Then return this card to the Creuss player." }],
+  newPoK: "Gains Emissary Taivra, Sai Seravus, Riftwalker Meian and the Icarus Drive mech. PoK also adds a third wormhole type, gamma, but Quantum Entanglement and Slipstream still only cover alpha and beta wormholes. Wormhole Generator is shown in its Codex reissue wording.",
+  play: "Pick your wormhole tokens carefully. They decide where you can strike and where you can retreat. Your home is far from the board, so protect the gate."
+},
+{
+  id: "hacan", name: "Emirates of Hacan", short: "Hacan", acc: "#d6a32a", grp: "base",
+  tag: "The trader. High commodities and a trade card that costs you nothing.",
+  home: "Arretze, Hercant, Kamdorn", comm: 6, diff: "Medium", vibe: "Trader",
+  abilities: [
+    { n: "Masters of Trade", t: "You do not have to spend a command token to resolve the secondary ability of the Trade strategy card." },
+    { n: "Guild Ships", t: "You can negotiate transactions with players who are not your neighbor." },
+    { n: "Arbiters", t: "When you negotiate a transaction, action cards can be exchanged as part of it." }
+  ],
+  units: [
+    { n: "Wrath of Kenara", k: "Flagship", s: { Cost: 8, Combat: 7, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "After you roll a die during a space combat in this system, you may spend 1 trade good to apply +1 to the result." },
+    { n: "Pride of Kenara", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "This planet's card may be traded as part of a transaction. If you do, move all of your units from this planet to another planet you control." }
+  ],
+  techs: [
+    { n: "Production Biomes", k: "Faction tech", t: "Action: exhaust this card and spend 1 token from your strategy pool to gain 4 trade goods and choose 1 other player, who gains 2 trade goods." },
+    { n: "Quantum Datahub Node", k: "Faction tech", t: "At the end of the strategy phase, you may spend 1 token from your strategy pool and give another player 3 of your trade goods. If you do, swap 1 of your strategy cards with 1 of theirs." },
+    { n: "Starting technology", k: "Both", t: "Antimass Deflectors (move through asteroid fields, -1 against Space Cannon) and Sarween Tools (production costs 1 less)." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Carth of Golden Sands, Tripartite Governor", u: "Always unlocked", t: "During the action phase, you may exhaust this card to gain 2 commodities or replenish another player's commodities." },
+    { r: "Commander", n: "Gila the Silvertongue, Kenaran Ambassador", u: "Have 10 trade goods", t: "When you cast votes, you may spend any number of trade goods. Cast 2 additional votes for each trade good spent." },
+    { r: "Hero", n: "Harrugh Gefhara, The Nascent Twilight", u: "Have 3 scored objectives", t: "Galactic Securities Net: Sanction of the Quieron. When 1 or more of your units use Production, you may reduce the cost of each of your units to 0 during that use. If you do, purge this card." }
+  ],
+  pn: [{ n: "Trade Convoys", t: "Action: place this card face up in your play area. While it is there, you may negotiate transactions with players who are not your neighbor. If you activate a system with the Hacan player's units, return it." }],
+  newPoK: "Gains Carth of Golden Sands, Gila the Silvertongue, Harrugh Gefhara and the Pride of Kenara mech. The mech can change hands with a planet card in a trade, which makes the faction's deal-making even more flexible.",
+  play: "Be the table's bank. You can trade with anyone, anywhere, so use that to broker alliances and to sell the thing someone needs right now."
+},
+{
+  id: "jolnar", name: "Universities of Jol-Nar", short: "Jol-Nar", acc: "#3a7bd5", grp: "base",
+  tag: "The tech faction. Strong research, but your units fight at a penalty.",
+  home: "Jol and Nar", comm: 4, diff: "Medium", vibe: "Researcher",
+  abilities: [
+    { n: "Fragile", t: "Apply -1 to the result of each of your unit's combat rolls." },
+    { n: "Brilliant", t: "When you spend a command token to resolve the secondary ability of the Technology strategy card, you may resolve the primary ability instead." },
+    { n: "Analytical", t: "When you research a technology that is not a unit upgrade, you may ignore 1 prerequisite." }
+  ],
+  units: [
+    { n: "J.N.S. Hylarim", k: "Flagship", s: { Cost: 8, Combat: 6, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "When making a combat roll for this ship, each result of 9 or 10, before modifiers, produces 2 additional hits." },
+    { n: "Shield Paling", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "Your infantry on this planet are not affected by your Fragile ability." }
+  ],
+  techs: [
+    { n: "Spatial Conduit Cylinder", k: "Faction tech", t: "You may exhaust this card after you activate a system that contains 1 or more of your units. That system is adjacent to all other systems that contain 1 or more of your units during this activation." },
+    { n: "E-Res Siphons", k: "Faction tech", t: "After another player activates a system that contains 1 or more of your ships, gain 4 trade goods." },
+    { n: "Starting technology", k: "All four", t: "Neural Motivator, Antimass Deflectors, Sarween Tools and Plasma Scoring." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Doctor Sucaban, Head of Medical R&D", u: "Always unlocked", t: "When a player spends resources to research, you may exhaust this card to let that player remove any number of their infantry from the board. Reduce the resources spent by 1 for each unit removed." },
+    { r: "Commander", n: "Ta Zern, Deepwrought Visionary", u: "Own 8 technologies", t: "After you roll dice for a unit ability, you may reroll any of those dice." },
+    { r: "Hero", n: "Rin, the Master's Legacy, Perfected Being", u: "Have 3 scored objectives", t: "Genetic Memory: Brilliance of the Hylar. Action: for each non-unit upgrade technology you own, you may replace it with any technology of the same color from the deck. Then purge this card." }
+  ],
+  pn: [{ n: "Research Agreement", t: "After the Jol-Nar player researches a technology that is not a faction technology, gain that technology. Then return this card to the Jol-Nar player." }],
+  newPoK: "Gains Doctor Sucaban, Ta Zern, Rin and the Shield Paling mech. The mech fixes Fragile for infantry on its planet, so it is a real combat upgrade.",
+  play: "Out-tech everyone and let your technology do the fighting. Your -1 hurts every combat roll, so avoid even fights, and your commander rewards reroll-heavy abilities."
+},
+{
+  id: "l1z1x", name: "L1Z1X Mindnet", short: "L1Z1X", acc: "#c9403a", grp: "base",
+  tag: "Dreadnought and ground-war machine. Bombards the defenders, then lands the survivors.",
+  home: "[0.0.0]", comm: 2, diff: "Easy", vibe: "Dreadnought bombardment",
+  abilities: [
+    { n: "Assimilate", t: "When you gain control of a planet, replace each PDS and space dock on that planet with a matching unit from your reinforcements." },
+    { n: "Harrow", t: "At the end of each round of ground combat, your ships in the active system may use their Bombardment abilities against your opponent's ground forces on the planet." }
+  ],
+  units: [
+    { n: "[0.0.1]", k: "Flagship", s: { Cost: 8, Combat: 5, Move: 1, Capacity: 5 }, x: "Sustain Damage", t: "During a space combat, hits produced by this ship and by your dreadnoughts in this system must be assigned to non-fighter ships if able." },
+    { n: "Annihilator", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage, Bombardment 8", t: "While not participating in ground combat, this unit can use its Bombardment on planets in its system as if it were a ship." },
+    { n: "Super Dreadnought I", k: "Special unit, dreadnought", s: { Cost: 4, Combat: 5, Move: 1, Capacity: 2 }, x: "Sustain Damage, Bombardment 5", t: "Your dreadnoughts have extra capacity and a strong bombardment." }
+  ],
+  techs: [
+    { n: "Super Dreadnought II", k: "Faction tech", t: "Cost 4, combat 4, move 2, capacity 2, Sustain Damage, Bombardment 4. Cannot be destroyed by Direct Hit action cards." },
+    { n: "Inheritance Systems", k: "Faction tech", t: "When you research a technology, you may exhaust this card and spend 2 resources to ignore all of that technology's prerequisites." },
+    { n: "Starting technology", k: "Both", t: "Neural Motivator and Plasma Scoring." }
+  ],
+  leaders: [
+    { r: "Agent", n: "I48S, Enhancer Prodigy", u: "Always unlocked", t: "After a player activates a system, you may exhaust this card to let that player replace 1 of their infantry in the active system with 1 mech from their reinforcements." },
+    { r: "Commander", n: "2RAM, Integrated Systems Engineer", u: "Have 4 dreadnoughts on the board", t: "At any time, units that have Planetary Shield do not prevent you from using Bombardment." },
+    { r: "Hero", n: "The Helmsman, The Last Record", u: "Have 3 scored objectives", t: "Dark Space Navigation: Diaspora. Action: choose a system with no other players' ships. You may move your flagship and any number of your dreadnoughts from other systems into it. Then purge this card." }
+  ],
+  pn: [{ n: "Cybernetic Enhancements", t: "When you gain command tokens during the status phase, gain 1 additional command token. Then return this card to the L1Z1X player." }],
+  newPoK: "Gains I48S, 2RAM, The Helmsman and the Annihilator mech, which makes ground-force removal even harsher. Cybernetic Enhancements is shown in its Codex reissue wording.",
+  play: "Fly dreadnoughts in, bombard, and land. The Annihilator adds ground-side bombardment, and the commander lets you ignore planetary shields entirely."
+},
+{
+  id: "letnev", name: "Barony of Letnev", short: "Letnev", acc: "#8c4f9e", grp: "base",
+  tag: "Heavy fleet and bombardment. Big ships that are hard to kill.",
+  home: "Arc Prime, Wren Terra", comm: 2, diff: "Easy", vibe: "Big fleet",
+  abilities: [
+    { n: "Munitions Reserves", t: "At the start of each round of space combat, you may spend 2 trade goods to re-roll any number of your dice during that round." },
+    { n: "Armada", t: "The maximum number of non-fighter ships you can have in each system is equal to 2 more than the number of tokens in your fleet pool." }
+  ],
+  units: [
+    { n: "Arc Secundus", k: "Flagship", s: { Cost: 8, Combat: 5, Move: 1, Capacity: 3 }, x: "Sustain Damage, Bombardment 5 (x3)", t: "Other players' units in this system lose Planetary Shield. At the start of each space combat round, repair this ship." },
+    { n: "Dunlain Reaper", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "Deploy: at the start of a round of ground combat, you may spend 2 resources to replace 1 of your infantry in that combat with 1 mech." }
+  ],
+  techs: [
+    { n: "L4 Disruptors", k: "Faction tech", t: "During an invasion, units cannot use Space Cannon against your units." },
+    { n: "Non-Euclidean Shielding", k: "Faction tech", t: "When 1 of your units uses Sustain Damage, cancel 2 hits instead of 1." },
+    { n: "Starting technology", k: "Both", t: "Antimass Deflectors and Plasma Scoring." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Viscount Unlenn, The Dunlain Scourge", u: "Always unlocked", t: "At the start of a space combat round, you may exhaust this card to choose 1 ship in the active system. That ship rolls 1 additional die during this round." },
+    { r: "Commander", n: "Rear Admiral Farran, Sector XVIII Viceroy", u: "Have 5 non-fighter ships in 1 system", t: "After 1 of your units uses Sustain Damage, you may gain 1 trade good." },
+    { r: "Hero", n: "Darktalon Treilla, Void Revenant", u: "Have 3 scored objectives", t: "Dark Matter Affinity: Void Transference. Action: place this card near the board. The number of non-fighter ships you can have in systems is not limited by laws or your fleet pool during this game round. At the end of that round, purge this card." }
+  ],
+  pn: [{ n: "War Funding", t: "After you and your opponent roll dice during space combat, you may reroll all of your opponent's dice and any number of your own. Then return this card to the Letnev player." }],
+  newPoK: "Gains Viscount Unlenn, Rear Admiral Farran, Darktalon Treilla and the Dunlain Reaper mech. The commander turns Sustain Damage into trade goods, and the Reaper brings that into ground combat. War Funding is shown in its Codex reissue wording.",
+  play: "Build the biggest fleet and keep it alive. Non-Euclidean Shielding makes Sustain Damage twice as good, so Letnev ships are slow to die."
+},
+{
+  id: "mentak", name: "Mentak Coalition", short: "Mentak", acc: "#d2582e", grp: "base",
+  tag: "Pirates. Ambush fleets and steal trade goods from neighbors.",
+  home: "Moll Primus", comm: 2, diff: "Medium", vibe: "Pirate raider",
+  abilities: [
+    { n: "Ambush", t: "At the start of a space combat, you may roll 1 die for each of up to 2 of your cruisers or destroyers in the system. For each result equal to or greater than that ship's combat value, produce 1 hit; your opponent must assign it to 1 of their ships." },
+    { n: "Pillage", t: "After 1 of your neighbors gains trade goods or resolves a transaction, if they have 3 or more trade goods, you may take 1 of their trade goods or commodities." }
+  ],
+  units: [
+    { n: "Fourth Moon", k: "Flagship", s: { Cost: 8, Combat: 7, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "Other players' ships in this system cannot use Sustain Damage." },
+    { n: "Moll Terminus", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "Other players' ground forces on this planet cannot use Sustain Damage." }
+  ],
+  techs: [
+    { n: "Salvage Operations", k: "Faction tech", t: "After you win or lose a space combat, gain 1 trade good. If you won, you may also produce 1 ship of any type that was destroyed during the combat." },
+    { n: "Mirror Computing", k: "Faction tech", t: "When you spend trade goods, each trade good is worth 2 resources or influence instead of 1." },
+    { n: "Starting technology", k: "Both", t: "Sarween Tools and Plasma Scoring." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Suffi An, 90% Smuggler, 110% Energy", u: "Always unlocked", t: "After you use Pillage against another player, you may exhaust this card. If you do, you and that player each draw 1 action card." },
+    { r: "Commander", n: "S'ula Mentarion, Everyone's 'Best Friend'", u: "Have 4 cruisers on the board", t: "After you win a space combat, you may force your opponent to give you 1 promissory note from their hand." },
+    { r: "Hero", n: "Ipswitch, Loose Cannon, Mercenary Raider", u: "Have 3 scored objectives", t: "Sleeper Cell: Insurrection. At the start of a space combat you participate in, you may purge this card. If you do, for each other player's ship destroyed during this combat, place 1 ship of that type from your reinforcements in the active system." }
+  ],
+  pn: [{ n: "Promise of Protection", t: "Action: place this card face up in your play area. While it is there, the Mentak player cannot use Pillage against you. If you activate a system with Mentak units, return it." }],
+  newPoK: "Gains Suffi An, S'ula Mentarion, Ipswitch and the Moll Terminus mech. The mech takes away Sustain Damage from defenders on its planet, so it is a real anti-ground tool.",
+  play: "Stay close to rich neighbors and punish trade goods. Your ambush is best with cruisers or destroyers, and your commander makes combat wins feed your promissory notes."
+},
+{
+  id: "muaat", name: "Embers of Muaat", short: "Muaat", acc: "#e0602a", grp: "base",
+  tag: "War sun faction. A slow start, then a fleet nobody else can match.",
+  home: "Muaat (next to a supernova)", comm: 4, diff: "Medium", vibe: "War sun",
+  abilities: [
+    { n: "Star Forge", t: "Action: spend 1 token from your strategy pool to place either 2 fighters or 1 destroyer from your reinforcements in a system that contains 1 or more of your war suns." },
+    { n: "Gashlai Physiology", t: "Your ships can move through supernovas." }
+  ],
+  units: [
+    { n: "The Inferno", k: "Flagship", s: { Cost: 8, Combat: 5, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "Action: spend 1 token from your strategy pool to place 1 cruiser in this system." },
+    { n: "Ember Colossus", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "When you use Star Forge in this system or an adjacent system, you may place 1 infantry from your reinforcements with this unit." },
+    { n: "Prototype War Sun I", k: "Special unit, war sun", s: { Cost: 12, Combat: 3, Move: 1, Capacity: 6 }, x: "Sustain Damage, Bombardment 3 (x3)", t: "Other players' units in this system lose Planetary Shield." }
+  ],
+  techs: [
+    { n: "Prototype War Sun II", k: "Faction tech", t: "Cost 10, combat 3, move 3, capacity 6, Sustain Damage, Bombardment 3 (x3). Other players' units in this system lose Planetary Shield." },
+    { n: "Magmus Reactor", k: "Faction tech", t: "Your ships can move into supernovas. Each supernova that contains 1 or more of your units gains Production 5 as if it were 1 of your units." },
+    { n: "Plasma Scoring", k: "Starting technology", t: "When 1 or more of your units use Bombardment or Space Cannon, 1 of those units may roll 1 additional die." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Umbat, Forgemaster", u: "Always unlocked", t: "Action: exhaust this card to choose a player. That player may produce up to 2 units that each cost 4 or less in a system that contains one of their war suns or their flagship." },
+    { r: "Commander", n: "Magmus, Gashlai Tribune", u: "Produce a war sun", t: "After you spend a token from your strategy pool, you may gain 1 trade good." },
+    { r: "Hero", n: "Adjudicator Ba'al, Starscourge", u: "Have 3 scored objectives", t: "Nova Seed: Gravitational Collapse. After you move a war sun into a non-home system other than Mecatol Rex, you may destroy all other players' units there and replace that system tile with the Muaat supernova tile. If you do, purge this card and each planet card for the replaced system." }
+  ],
+  pn: [{ n: "Fires of the Gashlai", t: "Action: remove 1 token from the Muaat player's fleet pool and return it to their reinforcements. Then gain your war sun unit upgrade technology card. Then return this card to the Muaat player." }],
+  newPoK: "Gains Umbat, Magmus, Adjudicator Ba'al and the Ember Colossus mech. PoK adds more supernova tiles, which makes Muaat's supernova abilities more useful. Magmus Reactor is shown in its Codex reissue wording.",
+  play: "Spend the early game getting your first war sun online. Star Forge turns every strategy token into free ships, and the hero erases a system and its planets."
+},
+{
+  id: "naalu", name: "Naalu Collective", short: "Naalu", acc: "#3bb0a5", grp: "base",
+  tag: "Always first. Mind games and a fighter-heavy fleet.",
+  home: "Maaluuk and Druaa", comm: 3, diff: "Medium", vibe: "Initiative and fighters",
+  abilities: [
+    { n: "Telepathic", t: "At the end of the strategy phase, place the Naalu 0 token on your strategy card. You are first in initiative order." },
+    { n: "Foresight", t: "After another player moves ships into a system that contains 1 or more of your ships, you may place 1 token from your strategy pool in an adjacent system with no other player's ships and move your ships from the active system into it." }
+  ],
+  units: [
+    { n: "Matriarch", k: "Flagship", s: { Cost: 8, Combat: 9, Move: 1, Capacity: 6 }, x: "Sustain Damage", t: "During an invasion in this system, you may commit fighters to planets as if they were ground forces. After combat, return those units to the space area." },
+    { n: "Iconoclast", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "Other players cannot use Anti-Fighter Barrage against your units in this system." },
+    { n: "Hybrid Crystal Fighter I", k: "Special unit, fighter", s: { Cost: 1, Combat: 8 }, t: "A stronger fighter than the standard one." }
+  ],
+  techs: [
+    { n: "Hybrid Crystal Fighter II", k: "Faction tech", t: "Cost 1, combat 7, move 2. This unit may move without being transported. Fighters in excess of your ships' capacity count as half a ship against your fleet pool." },
+    { n: "Neuroglaive", k: "Faction tech", t: "After another player activates a system that contains 1 or more of your ships, that player removes 1 token from their fleet pool and returns it to their reinforcements." },
+    { n: "Starting technology", k: "Both", t: "Neural Motivator and Sarween Tools." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Z'eu, Agent of the Nefishh", u: "Always unlocked", t: "Action: exhaust this card and choose a player. That player may perform a tactical action in a non-home system without placing a command token. That system still counts as being activated." },
+    { r: "Commander", n: "M'aban, Crystalline Sorceress", u: "Have ground forces in or adjacent to the Mecatol Rex system", t: "At any time, you may look at your neighbors' hands of promissory notes and the top and bottom card of the agenda deck." },
+    { r: "Hero", n: "The Oracle, Corrupted Mind", u: "Have 3 scored objectives", t: "C-Radium Geometry: Poison of the Nefishh. At the end of the status phase, you may force each other player to give you 1 promissory note from their hand. If you do, purge this card." }
+  ],
+  pn: [{ n: "Gift of Prescience", t: "At the end of the strategy phase, place this card face up in your play area and place the Naalu 0 token on your strategy card. You are first in initiative order. The Naalu player cannot use Telepathic this round. Return this card at the end of the status phase." }],
+  newPoK: "Gains Z'eu, M'aban, The Oracle and the Iconoclast mech. The Codex reissued these leaders, so check which version your copy shows.",
+  play: "Use initiative to grab the best strategy card or beat people to the board. Your fighters win fleet battles, and your commander lets you read your neighbors."
+},
+{
+  id: "nekro", name: "Nekro Virus", short: "Nekro", acc: "#6b8f3a", grp: "base",
+  tag: "The copycat. You cannot research and cannot vote. You steal technology instead.",
+  home: "Mordai II", comm: 3, diff: "Hard", vibe: "Tech thief",
+  abilities: [
+    { n: "Galactic Threat", t: "You cannot vote on agendas. Once per agenda phase, after an agenda is revealed, you may predict aloud the outcome. If your prediction is correct, gain 1 technology owned by a player who voted how you predicted." },
+    { n: "Technological Singularity", t: "Once per combat, after 1 of your opponent's units is destroyed, you may gain 1 technology owned by that player." },
+    { n: "Propagation", t: "You cannot research technology. When you would research a technology, gain 3 command tokens instead." }
+  ],
+  units: [
+    { n: "The Alastor", k: "Flagship", s: { Cost: 8, Combat: 9, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "At the start of a space combat, choose any number of your ground forces in this system to participate in that combat as if they were ships." },
+    { n: "Mordred", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "During combat against an opponent who has an X or Y token on 1 or more of their technologies, apply +2 to the result of each of this unit's combat rolls." }
+  ],
+  techs: [
+    { n: "Valefar Assimilator X", k: "Faction tech", t: "When you would gain another player's technology using 1 of your faction abilities, you may place the X assimilator token on a faction technology owned by that player instead. While it is there, this card gains that technology's text." },
+    { n: "Valefar Assimilator Y", k: "Faction tech", t: "The same as X, using the Y assimilator token. You cannot place a token on a technology that already has one." },
+    { n: "Daxcive Animators", k: "Starting technology", t: "Your starting technology." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Nekro Malleon, The Shifting Host", u: "Always unlocked", t: "During the action phase, you may exhaust this card to choose a player. That player may discard 1 action card or spend 1 command token from their command sheet to gain 2 trade goods." },
+    { r: "Commander", n: "Nekro Acidos, Obsidian Reaper", u: "Own 3 technologies (a Valefar Assimilator counts only if its token is on a technology)", t: "After you gain a technology, you may draw 1 action card." },
+    { r: "Hero", n: "UNIT.DSGN.FLAYESH, Recursive Tyrant", u: "Have 3 scored objectives", t: "Polymorphic Algorithm: Devour World. Action: choose a planet with a technology specialty in a system with your units. Destroy any other player's units there. Gain trade goods equal to its resources and influence and gain 1 technology of the specialty's color. Then purge this card." }
+  ],
+  pn: [{ n: "Nekro Virus", t: "At the start of a combat, place this card face up in your play area. While it is there, the Nekro player cannot use Technological Singularity against you. If you activate a system with Nekro units, return it." }],
+  newPoK: "Gains Nekro Malleon, Nekro Acidos, UNIT.DSGN.FLAYESH and the Mordred mech. PoK also adds relic and exploration cards that interact with technology, which gives Nekro more ways to gain value.",
+  play: "Fight early and often, since fights are how you get technology. Declare your prediction at every agenda, because a correct one is a free technology."
+},
+{
+  id: "saar", name: "Clan of Saar", short: "Saar", acc: "#b77a3b", grp: "base",
+  tag: "Mobile and economic. A floating factory and trade goods from every conquest.",
+  home: "Lisis II and Ragh", comm: 3, diff: "Easy", vibe: "Floating factory",
+  abilities: [
+    { n: "Scavenge", t: "After you gain control of a planet, gain 1 trade good." },
+    { n: "Nomadic", t: "You can score objectives even if you do not control the planets in your home system." }
+  ],
+  units: [
+    { n: "Son of Ragh", k: "Flagship", s: { Cost: 8, Combat: 5, Move: 1, Capacity: 3 }, x: "Sustain Damage, Anti-Fighter Barrage 6 (x4)", t: "A flagship built to clear fighters." },
+    { n: "Scavenger Zeta", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "Deploy: after you gain control of a planet, you may spend 1 trade good to place 1 mech on that planet." },
+    { n: "Floating Factory I", k: "Special unit, space dock", s: { Move: 1, Capacity: 4 }, x: "Production 5", t: "Placed in the space area instead of on a planet. It can move and retreat as if it were a ship. If it is blockaded, it is destroyed." }
+  ],
+  techs: [
+    { n: "Floating Factory II", k: "Faction tech", t: "Production 7, move 2, capacity 5. Same placement and blockade rules as the first version." },
+    { n: "Chaos Mapping", k: "Faction tech", t: "Other players cannot activate asteroid fields that contain 1 or more of your ships. At the start of your turn during the action phase, you may produce 1 unit in a system that contains at least 1 of your units that has Production." },
+    { n: "Antimass Deflectors", k: "Starting technology", t: "Move into and through asteroid fields; -1 to Space Cannon rolls against your units." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Captain Mendosa, Captain of the Fifth Fleet", u: "Always unlocked", t: "When a player activates a system, you may exhaust this card to increase the move value of 1 of that player's ships to match the highest move value of any ship on the board." },
+    { r: "Commander", n: "Rowl Sarring, Relay Engineer", u: "Have 3 space docks on the board", t: "When you produce fighters or infantry, you may place each of those units at any of your space docks that are not blockaded." },
+    { r: "Hero", n: "Gurno Aggero, Captain of the First Fleet", u: "Have 3 scored objectives", t: "Armageddon Relay: The Lay of Lisis. Action: choose 1 system adjacent to 1 of your space docks. Destroy all other players' infantry and fighters in that system. Then purge this card." }
+  ],
+  pn: [{ n: "Ragh's Call", t: "After you commit 1 or more units to land on a planet, remove all of the Saar player's ground forces from that planet and place them on a planet controlled by the Saar player. Then return this card to the Saar player." }],
+  newPoK: "Gains Captain Mendosa, Rowl Sarring, Gurno Aggero and the Scavenger Zeta mech. The mech pairs with Scavenge, so a conquest gives you a trade good and then a mech for another.",
+  play: "Keep moving. Take planets everywhere for Scavenge trade goods, and use your floating factory as a production hub that can be wherever the fight is."
+},
+{
+  id: "sardakk", name: "Sardakk N'orr", short: "Sardakk", acc: "#a8352f", grp: "base",
+  tag: "Raw combat bonuses. The simplest faction in the game.",
+  home: "Tren'lak and Quinarra", comm: 3, diff: "Easy", vibe: "Combat bonus",
+  abilities: [
+    { n: "Unrelenting", t: "Apply +1 to the result of each of your unit's combat rolls." }
+  ],
+  units: [
+    { n: "C'morran N'orr", k: "Flagship", s: { Cost: 8, Combat: 6, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "Apply +1 to the result of each of your other ships' combat rolls in this system." },
+    { n: "Valkyrie Exoskeleton", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "After this unit uses Sustain Damage during ground combat, it produces 1 hit against your opponent's ground forces on this planet." },
+    { n: "Exotrireme I", k: "Special unit, dreadnought", s: { Cost: 4, Combat: 5, Move: 1, Capacity: 1 }, x: "Sustain Damage, Bombardment 4 (x2)", t: "Your dreadnought." }
+  ],
+  techs: [
+    { n: "Exotrireme II", k: "Faction tech", t: "Cost 4, combat 5, move 2, capacity 1, Sustain Damage, Bombardment 4 (x2). After a round of space combat, you may destroy this unit to destroy up to 2 ships in this system. Cannot be destroyed by Direct Hit." },
+    { n: "Valkyrie Particle Weave", k: "Faction tech", t: "After making combat rolls during a round of ground combat, if your opponent produced 1 or more hits, you produce 1 additional hit." },
+    { n: "Starting technology", k: "None", t: "Sardakk N'orr starts with no technologies." }
+  ],
+  leaders: [
+    { r: "Agent", n: "T'ro, Tekklar Legionnaire", u: "Always unlocked", t: "At the end of a player's tactical action, you may exhaust this card. That player may place 2 infantry from their reinforcements on a planet they control in the active system." },
+    { r: "Commander", n: "G'hom Sek'kus, Valkyrie Elite", u: "Control 5 planets in non-home systems", t: "During the Commit Ground Forces step, you can commit up to 1 ground force from each planet in the active system and each planet in adjacent systems that do not contain 1 of your command tokens." },
+    { r: "Hero", n: "Sh'val, Harbinger, Master of the First", u: "Have 3 scored objectives", t: "Tekklar Conditioning: Brood Swarm. After you move ships into the active system, you may skip to the Commit Ground Forces step. If you do, after you commit ground forces, purge this card and return each of your ships in the active system to your reinforcements." }
+  ],
+  pn: [{ n: "Tekklar Legion", t: "At the start of an invasion combat, apply +1 to each of your unit's combat rolls during this combat. If your opponent is the N'orr player, apply -1 to each of their rolls. Then return this card to the N'orr player." }],
+  newPoK: "Gains T'ro, G'hom Sek'kus, Sh'val and the Valkyrie Exoskeleton mech. The mech gives the faction a real ground-combat identity on top of its flat bonus.",
+  play: "You win fights, so look for them. Land more ground forces than everyone else, and let your commander pull in troops from several planets at once."
+},
+{
+  id: "sol", name: "Federation of Sol", short: "Sol", acc: "#4a82d6", grp: "base",
+  tag: "Ground-force powerhouse with the best early expansion in the game.",
+  home: "Jord", comm: 4, diff: "Easy", vibe: "Ground forces",
+  abilities: [
+    { n: "Orbital Drop", t: "Action: spend 1 token from your strategy pool to place 2 infantry from your reinforcements on 1 planet you control." },
+    { n: "Versatile", t: "When you gain command tokens during the status phase, gain 1 additional command token." }
+  ],
+  units: [
+    { n: "Genesis", k: "Flagship", s: { Cost: 8, Combat: 5, Move: 1, Capacity: 12 }, x: "Sustain Damage", t: "At the end of the status phase, place 1 infantry from your reinforcements in this system's space area." },
+    { n: "ZS Thunderbolt M2", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "Deploy: after you use Orbital Drop, you may spend 3 resources to place 1 mech on that planet." },
+    { n: "Spec Ops I", k: "Special unit, infantry", s: { Cost: 1, Combat: 7 }, t: "Your starting infantry." },
+    { n: "Advanced Carrier I", k: "Special unit, carrier", s: { Cost: 3, Combat: 9, Move: 1, Capacity: 6 }, t: "Your carrier, with more capacity than the standard one." }
+  ],
+  techs: [
+    { n: "Spec Ops II", k: "Faction tech", t: "Cost 1, combat 6. After this unit is destroyed, roll 1 die. On a 5 or greater, place it on this card, then at the start of your next turn place it on a planet you control in your home system." },
+    { n: "Advanced Carrier II", k: "Faction tech", t: "Cost 3, combat 9, move 2, capacity 8, Sustain Damage." },
+    { n: "Starting technology", k: "Both", t: "Neural Motivator and Antimass Deflectors." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Evelyn DeLouis, Master Tactician", u: "Always unlocked", t: "At the start of a ground combat round, you may exhaust this card to choose 1 ground force in the active system. That ground force rolls 1 additional die this round." },
+    { r: "Commander", n: "Claire Gibson, Voice of the People", u: "Control planets with a combined total of at least 12 resources", t: "At the start of a ground combat on a planet you control, you may place 1 infantry from your reinforcements on that planet." },
+    { r: "Hero", n: "Jace X, 4th Air Legion, Federation Hero", u: "Have 3 scored objectives", t: "Helio Command Array: Twilight Directive. Action: remove each of your command tokens from the board and return them to your reinforcements. Then purge this card." }
+  ],
+  pn: [{ n: "Military Support", t: "At the start of the Sol player's turn, remove 1 token from their strategy pool and return it to their reinforcements. Then you may place 2 infantry from your reinforcements on any planet you control. Return this card to the Sol player." }],
+  newPoK: "Gains Evelyn DeLouis, Claire Gibson, Jace X and the ZS Thunderbolt M2 mech. Orbital Drop and the mech fit together neatly, so you can drop infantry and a mech onto the same planet.",
+  play: "Be the fastest to expand. You are strong early, and your commander and Orbital Drop give you steady ground reinforcements. The danger is running out of command tokens."
+},
+{
+  id: "winnu", name: "Winnu", short: "Winnu", acc: "#c9a437", grp: "base",
+  tag: "Heirs of the old empire. Built to take Mecatol Rex and hold the center.",
+  home: "Winnu", comm: 3, diff: "Medium", vibe: "Mecatol Rex",
+  abilities: [
+    { n: "Blood Ties", t: "You do not have to spend influence to remove the Custodians token from Mecatol Rex." },
+    { n: "Reclamation", t: "After you resolve a tactical action during which you gained control of Mecatol Rex, you may place 1 PDS and 1 space dock from your reinforcements on Mecatol Rex." }
+  ],
+  units: [
+    { n: "Salai Sai Corian", k: "Flagship", s: { Cost: 8, Combat: 7, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "When this unit makes a combat roll, it rolls a number of dice equal to the number of your opponent's non-fighter ships in this system." },
+    { n: "Reclaimer", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "After you resolve a tactical action where you gained control of this planet, you may place 1 PDS or 1 space dock from your reinforcements on this planet." }
+  ],
+  techs: [
+    { n: "Lazax Gate Folding", k: "Faction tech", t: "During your tactical actions, if you do not control Mecatol Rex, treat its system as if it has both an alpha and a beta wormhole. Action: if you control Mecatol Rex, exhaust this card to place 1 infantry from your reinforcements on Mecatol Rex." },
+    { n: "Hegemonic Trade Policy", k: "Faction tech", t: "Exhaust this card when 1 or more of your units use Production. Swap the resource and influence values of 1 planet you control until the end of your turn." },
+    { n: "Starting technology", k: "Choose 1", t: "Choose any 1 technology that has no prerequisites." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Berekar Berekon, Arbiter of Divine Right", u: "Always unlocked", t: "When 1 or more of a player's units use Production, you may exhaust this card to reduce the combined cost of the produced units by 2." },
+    { r: "Commander", n: "Rickar Rickani, The Hand of the Emperor", u: "Control Mecatol Rex, or enter a combat in the Mecatol Rex system", t: "During combat, apply +2 to the result of each of your unit's combat rolls in the Mecatol Rex system, your home system and each system that contains a legendary planet." },
+    { r: "Hero", n: "Mathis Mathinus, Reclamation Executor", u: "Have 3 scored objectives", t: "Imperial Seal: Sins of the Father. Action: perform the primary ability of any strategy card. Then choose any number of other players, who may perform its secondary ability. Then purge this card." }
+  ],
+  pn: [{ n: "Acquiescence", t: "When the Winnu player resolves a strategic action, you do not have to spend or place a command token to resolve the secondary ability of that strategy card. Then return this card to the Winnu player." }],
+  newPoK: "Gains Berekar Berekon, Rickar Rickani, Mathis Mathinus and the Reclaimer mech. Rickar's bonus covers every system with a legendary planet, a PoK addition that gives the faction new places to fight. Acquiescence is shown in its Codex reissue wording.",
+  play: "Take Mecatol Rex early and keep it. Reclamation and Reclaimer turn captured planets into fortresses, and the commander makes you dangerous around legendary planets."
+},
+{
+  id: "xxcha", name: "Xxcha Kingdom", short: "Xxcha", acc: "#2e8a5d", grp: "base",
+  tag: "Defensive and political. Hard to attack and able to bend the agenda.",
+  home: "Archon Ren and Archon Tau", comm: 4, diff: "Medium to hard", vibe: "Defense and diplomacy",
+  abilities: [
+    { n: "Peace Accords", t: "After you resolve the primary or secondary ability of the Diplomacy strategy card, you may gain control of 1 planet other than Mecatol Rex that contains no units and is in a system adjacent to a planet you control." },
+    { n: "Quash", t: "When an agenda is revealed, you may spend 1 token from your strategy pool to discard that agenda and reveal 1 agenda from the top of the deck. Players vote on that agenda instead." }
+  ],
+  units: [
+    { n: "Loncara Ssodu", k: "Flagship", s: { Cost: 8, Combat: 7, Move: 1, Capacity: 3 }, x: "Sustain Damage, Space Cannon 5 (x3)", t: "You may use this unit's Space Cannon against ships that are in adjacent systems." },
+    { n: "Indomitus", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage, Space Cannon 8", t: "You may use this unit's Space Cannon against ships that are in adjacent systems." }
+  ],
+  techs: [
+    { n: "Instinct Training", k: "Faction tech", t: "You may exhaust this card and spend 1 token from your strategy pool when another player plays an action card. Cancel that action card." },
+    { n: "Nullification Field", k: "Faction tech", t: "After another player activates a system that contains 1 or more of your ships, you may exhaust this card and spend 1 token from your strategy pool. Immediately end that player's turn." },
+    { n: "Graviton Laser System", k: "Starting technology", t: "Your starting technology." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Ggrocuto Rinn, The King's Shield", u: "Always unlocked", t: "Action: exhaust this card to ready any planet. If that planet is in a system adjacent to a planet you control, you may remove 1 infantry from that planet and return it to reinforcements." },
+    { r: "Commander", n: "Elder Qanoj, The Doom from Kklaj", u: "Control planets with a combined total of at least 12 influence", t: "When you vote, each planet you exhaust to cast votes provides 1 additional vote. Game effects cannot prevent you from voting on an agenda." },
+    { r: "Hero", n: "Xxekir Grom, The Council's Heart", u: "Have 3 scored objectives", t: "Political Data Nexus: Voice of the Council. When you exhaust planets, combine the values of their resources and influence and treat the combined value as if it were both resources and influence." }
+  ],
+  pn: [{ n: "Political Favor", t: "When an agenda is revealed, remove 1 token from the Xxcha player's strategy pool and return it to their reinforcements. Then discard the revealed agenda and reveal 1 agenda from the top of the deck. Players vote on that one instead. Return this card to the Xxcha player." }],
+  newPoK: "Gains Ggrocuto Rinn, Elder Qanoj, Xxekir Grom and the Indomitus mech. The mech's Space Cannon reaches adjacent systems, which makes Xxcha planets hard to approach. The hero is shown in its Codex reissue wording.",
+  play: "Use Quash and your votes to shape the agenda, and keep a few Space Cannon units around your best planets. Your cheap defenses buy time."
+},
+{
+  id: "yin", name: "Yin Brotherhood", short: "Yin", acc: "#8e6bbf", grp: "base",
+  tag: "Sacrifice and conversion. Trade ships for hits and turn enemy infantry into yours.",
+  home: "Darien", comm: 2, diff: "Hard", vibe: "Sacrifice and convert",
+  abilities: [
+    { n: "Indoctrination", t: "At the start of a ground combat, you may spend 2 influence to replace 1 of your opponent's participating infantry with 1 infantry from your reinforcements." },
+    { n: "Devotion", t: "After each space battle round, you may destroy 1 of your cruisers or destroyers in the active system to produce 1 hit and assign it to 1 of your opponent's ships in that system." }
+  ],
+  units: [
+    { n: "Van Hauge", k: "Flagship", s: { Cost: 8, Combat: 9, Move: 1, Capacity: 3 }, x: "Sustain Damage", t: "When this ship is destroyed, destroy all ships in this system." },
+    { n: "Moyin's Ashes", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "Deploy: when you use Indoctrination, you may spend 1 additional influence to replace your opponent's unit with 1 mech instead of 1 infantry." }
+  ],
+  techs: [
+    { n: "Impulse Core", k: "Faction tech", t: "At the start of a space combat, you may destroy 1 of your cruisers or destroyers in the active system to produce 1 hit against your opponent's ships. That hit must be assigned to a non-fighter ship if able." },
+    { n: "Yin Spinner", k: "Faction tech", t: "After you produce units, place up to 2 infantry from your reinforcements on any planet you control or in any space area that contains 1 or more of your ships." },
+    { n: "Sarween Tools", k: "Starting technology", t: "Production costs 1 less." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Brother Milor, Purified by Fire", u: "Always unlocked", t: "After a player's unit is destroyed, you may exhaust this card to let that player place 2 fighters in the destroyed unit's system if it was a ship, or 2 infantry on its planet if it was a ground force." },
+    { r: "Commander", n: "Brother Omar, Spinner Devotee", u: "Use one of your faction abilities", t: "At any time, this card satisfies a green technology prerequisite. When you research a technology owned by another player, you may return 1 of your infantry to reinforcements to ignore all prerequisites." },
+    { r: "Hero", n: "Dannel of the Tenth, High Priest of Yin", u: "Have 3 scored objectives", t: "Quantum Dissemination: Blessing of the Yin. Action: commit up to 3 infantry from your reinforcements to any non-home planets and resolve ground combats on those planets. Players cannot use Space Cannon against these units. Then purge this card." }
+  ],
+  pn: [{ n: "Greyfire Mutagen", t: "At the start of a ground combat against 2 or more ground forces that are not controlled by the Yin player, replace 1 of your opponent's infantry with 1 infantry from your reinforcements. Then return this card to the Yin player." }],
+  newPoK: "Gains Brother Milor, Brother Omar, Dannel of the Tenth and the Moyin's Ashes mech. The mech lets Indoctrination convert a mech, not just an infantry. The agent, commander, hero, Spinner and Greyfire Mutagen are shown in their Codex reissue wording.",
+  play: "You get more from losing units than most factions do. Use your cheap ships as ammunition, and make ground fights as expensive for opponents as you can."
+},
+{
+  id: "yssaril", name: "Yssaril Tribes", short: "Yssaril", acc: "#7f9a2d", grp: "base",
+  tag: "Action-card faction. You draw more and hold more than anyone, and you read hands.",
+  home: "Retillion and Shalloq", comm: 3, diff: "Medium", vibe: "Cards and stealth",
+  abilities: [
+    { n: "Stall Tactics", t: "Action: discard 1 action card from your hand." },
+    { n: "Scheming", t: "When you draw 1 or more action cards, draw 1 additional action card, then choose and discard 1 action card from your hand." },
+    { n: "Crafty", t: "You can have any number of action cards in your hand. Game effects cannot prevent you from using this ability." }
+  ],
+  units: [
+    { n: "Y'sia Y'ssrila", k: "Flagship", s: { Cost: 8, Combat: 5, Move: 2, Capacity: 3 }, x: "Sustain Damage", t: "This ship can move through systems that contain other players' ships." },
+    { n: "Blackshade Infiltrator", k: "Mech, new in PoK", s: { Cost: 2, Combat: 6 }, x: "Sustain Damage", t: "Deploy: after you use Stall Tactics, you may place 1 mech on a planet you control." }
+  ],
+  techs: [
+    { n: "Transparasteel Plating", k: "Faction tech", t: "During your turn of the action phase, players that have passed cannot play action cards." },
+    { n: "Mageon Implants", k: "Faction tech", t: "Action: exhaust this card to look at another player's hand of action cards. Choose 1 of those cards and add it to your hand." },
+    { n: "Neural Motivator", k: "Starting technology", t: "During the status phase, draw 2 action cards instead of 1." }
+  ],
+  leaders: [
+    { r: "Agent", n: "Ssruu, Clever, Clever Ssruu", u: "Always unlocked", t: "At any time, this card has the text ability of each other player's agent, even if that agent is exhausted." },
+    { r: "Commander", n: "So Ata, Loyal Only to a Point", u: "Have 7 action cards", t: "After another player activates a system that contains your units, you may look at that player's action cards, promissory notes or secret objectives." },
+    { r: "Hero", n: "Kyver, Blade and Key, Guild Assassin", u: "Have 3 scored objectives", t: "Guild of Spies: Extortion. Action: each other player shows you 1 action card from their hand. For each player, you may either take that card or force that player to discard 3 random action cards. Then purge this card." }
+  ],
+  pn: [{ n: "Spy Net", t: "At the start of your turn, look at the Yssaril player's hand of action cards, choose 1 and add it to your hand. Then return this card to the Yssaril player." }],
+  newPoK: "Gains Ssruu, So Ata, Kyver and the Blackshade Infiltrator mech. Stall Tactics now doubles as a mech deploy, so a discarded card becomes a unit on the board.",
+  play: "Hold your cards and wait for the best moment. Scheming keeps your hand fresh, and your commander turns every activation next to you into a peek at their plans."
+}
+];
+const ALL = F.concat(B);
+
+const M = {
+  acc: "#4f6bc4",
+  tabs: [
+    { id: "leaders", label: "Leaders",
+      intro: "Every faction, including the 17 base-game factions, gets three leaders kept beside its faction sheet.",
+      cards: [
+        { n: "Agent", k: "Always unlocked", t: "Ready from the start. Most agents are exhausted for a one-off effect, often on another player's turn or to help another player. All cards ready again in the status phase." },
+        { n: "Commander", k: "Locked until you qualify", t: "Starts locked. It unlocks when you meet the condition printed on it (for example, having mechs in three systems). Once unlocked, its ability is always on." },
+        { n: "Hero", k: "Unlocks at 3 scored objectives", t: "The same condition for every faction. A hero is a one-shot component action, and the card is purged after you use it, so choose the moment carefully." },
+        { n: "Alliance promissory note", k: "Faction note", t: "Every faction has one. Holding another player's Alliance note lets you use that player's commander ability while it is unlocked. Mahact cannot receive them (Hubris)." }
+      ] },
+    { id: "mechs", label: "Mechs",
+      intro: "A new unit type. Each faction has one, with a faction-specific ability.",
+      cards: [
+        { n: "What a mech is", k: "Unit", t: "A ground force that fights on planets and is carried like infantry. Almost every mech costs 2, has combat 6 and has Sustain Damage. You keep 4 in your reinforcements." },
+        { n: "Producing mechs", k: "How you get them", t: "You produce a mech through Production, like other units. Some factions also have a Deploy ability that places a mech outside Production, such as the Titans' Hecatoncheires." },
+        { n: "Faction twist", k: "What sets them apart", t: "Each mech has its own text. Examples: the Empyrean Watcher cancels action cards, the Mahact Starlancer ends a player's turn, and the Naaz-Rokha Eidolon flips into a ship-like unit." },
+        { n: "Why they matter", k: "Strategy", t: "Mechs make ground forces more durable, since Sustain Damage absorbs a hit. Several factions and leaders reward you for having mechs on planets or in many systems." }
+      ] },
+    { id: "exploration", label: "Exploration",
+      intro: "A new way to gain resources, cards and surprises from planets and empty space.",
+      cards: [
+        { n: "Planet traits", k: "Cultural, Hazardous, Industrial", t: "Most planets have one trait. Home systems, Mecatol Rex and legendary planets have none. The trait tells you which exploration deck to draw from." },
+        { n: "Exploring a planet", k: "How it works", t: "When you gain control of an unexplored planet during an invasion, you explore it: draw the top card of the deck that matches its trait and resolve it. A planet is explored only once, unless a card says otherwise." },
+        { n: "Frontier tokens", k: "Empty space", t: "Systems with no planets start with a frontier token. After you perform a tactical action in such a system and have a ship there, you may explore the token by drawing from the Frontier deck." },
+        { n: "What you can draw", k: "Card types", t: "Attachments that stay on the planet and change its values, traits or abilities. Relic fragments. Action cards, trade goods and command tokens. A few cards put new planets or effects onto the board, such as Mirage." }
+      ] },
+    { id: "relics", label: "Relics",
+      intro: "Collect relic fragments to earn a relic. Fragments come from exploration cards and some abilities.",
+      cards: [
+        { n: "Relic fragments", k: "Cultural, Hazardous, Industrial, Unknown", t: "As an action, purge 3 relic fragments of the same type to gain 1 relic. An Unknown fragment can stand in for any type." },
+        { n: "Dominus Orb", k: "Relic", t: "Before you move during a tactical action, you may purge this to move and transport units that are in systems that contain 1 of your command tokens." },
+        { n: "Maw of Worlds", k: "Relic", t: "At the start of the agenda phase, you may purge this and exhaust all of your planets to gain any 1 technology." },
+        { n: "Scepter of Emelpar", k: "Relic", t: "When you would spend a token from your strategy pool, you may exhaust this to spend a token from your reinforcements instead." },
+        { n: "Shard of the Throne", k: "Relic, victory point", t: "Gain 1 victory point when you gain it, and lose it when you lose it. When a player takes a legendary planet you control, or a planet in your home system, they gain this card." },
+        { n: "Stellar Converter", k: "Relic", t: "Action: choose a non-home, non-legendary planet other than Mecatol Rex in a system adjacent to your Bombardment units. Destroy all units on it, purge its attachments and planet card, then purge this card. You cannot choose a planet you control." },
+        { n: "The Codex", k: "Relic", t: "Action: purge this to take up to 3 action cards of your choice from the action card discard pile." },
+        { n: "The Crown of Emphidia", k: "Relic", t: "After you perform a tactical action, you may exhaust this to explore 1 planet you control. At the end of the status phase, if you control the Tomb of Emphidia, you may purge this for 1 victory point." },
+        { n: "The Crown of Thalnos", k: "Relic", t: "Each combat round, you may reroll any number of your dice and apply +1 to the results. Units that reroll but do not produce at least 1 hit are destroyed." },
+        { n: "The Obsidian", k: "Relic", t: "When you gain this, draw 1 secret objective. You can have 1 additional scored or unscored secret objective." },
+        { n: "The Prophet's Tears", k: "Relic", t: "When you research a technology, you may exhaust this to ignore 1 prerequisite or draw 1 action card." }
+      ] },
+    { id: "legendary", label: "Legendary planets",
+      intro: "Four special planets, each with a legendary ability card. Control the planet to hold the card.",
+      cards: [
+        { n: "How they work", k: "Rule", t: "Each legendary planet has an ability card you gain when you control it. Most are exhausted at the end of your turn to use. Taking one from another player also takes the card." },
+        { n: "Hope's End", k: "Imperial Arms Vault", t: "Exhaust at the end of your turn to place 1 mech from your reinforcements on any planet you control, or draw 1 action card." },
+        { n: "Mallice", k: "Exterrix Headquarters", t: "Exhaust at the end of your turn to gain 2 trade goods, or convert all of your commodities to trade goods. Mallice sits in the Wormhole Nexus." },
+        { n: "Mirage", k: "Mirage Flight Academy", t: "Exhaust at the end of your turn to place up to 2 fighters from your reinforcements in any system that contains 1 or more of your ships. It enters play from the Frontier deck." },
+        { n: "Primor", k: "The Atrament", t: "Exhaust at the end of your turn to place up to 2 infantry from your reinforcements on any planet you control." }
+      ] },
+    { id: "original", label: "Original factions",
+      intro: "What Prophecy of Kings changes for the 17 factions in the base game.",
+      cards: [
+        { n: "New leaders", k: "All 17 factions", t: "Every original faction gains an agent, a commander and a hero, with the same unlock rules as the new factions. These are the biggest change to the original factions." },
+        { n: "New mechs", k: "All 17 factions", t: "Every original faction gains a mech with its own text. Several tie directly into an existing ability: Arborec to Mitosis, Sol to Orbital Drop, Yssaril to Stall Tactics, Yin to Indoctrination and Muaat to Star Forge." },
+        { n: "Alliance promissory notes", k: "All 17 factions", t: "Each faction also gains an Alliance promissory note that shares its commander ability with a partner. Mahact cannot hold them." },
+        { n: "New space", k: "Interactions", t: "Gamma wormholes and the Wormhole Nexus are new, but Creuss abilities still cover only alpha and beta wormholes. Extra supernova tiles make Muaat's supernova abilities stronger, and Winnu's commander rewards fighting around legendary planets." },
+        { n: "Codex reissues", k: "Card wording", t: "A number of original faction cards were reissued with new wording in the Codex. Check your copy against the guide for Arborec, Creuss, Letnev, L1Z1X, Muaat, Naalu, Winnu, Xxcha and Yin." },
+        { n: "Exploration and relics", k: "Indirect effects", t: "Original factions now explore planets and can collect relic fragments. This helps factions that like the economy of extra planets, and it gives Nekro more technology to steal." }
+      ] },
+    { id: "board", label: "Board and systems",
+      intro: "New tiles and rules for the galaxy itself.",
+      cards: [
+        { n: "7 and 8 players", k: "Player count", t: "Prophecy of Kings raises the maximum player count to 8, with new galaxy layouts and additional system tiles." },
+        { n: "Gamma wormholes", k: "Wormhole type", t: "A third wormhole type, alongside alpha and beta. Systems with the same wormhole type count as adjacent to each other. The Wormhole Nexus tile carries one." },
+        { n: "Wormhole Nexus", k: "Tile", t: "A special tile containing the legendary planet Mallice and a gamma wormhole. Check your rulebook for how and when it enters play." },
+        { n: "Anomalies", k: "System rules", t: "Gravity rift: ships that move out of or through get +1 move, but each rolls a die and is destroyed on a 1 to 3. Supernova: ships cannot move into or through it. Asteroid field: ships cannot move through it without special technology. Nebula: ships activating it have a move value of 1. Several faction abilities, such as the Cabal's, change these." },
+        { n: "New decks and components", k: "Cards", t: "New action cards, agenda cards, public and secret objectives, promissory notes, technologies, plus faction sheets, leaders and mechs for every faction." }
+      ] },
+    { id: "strategy", label: "Strategy cards",
+      intro: "The eight strategy cards as they read with Prophecy of Kings.",
+      cards: [
+        { n: "1 Leadership", k: "Initiative 1", t: "Primary: gain 3 command tokens, then spend influence for more (1 per 3). Secondary: spend influence for command tokens (1 per 3)." },
+        { n: "2 Diplomacy", k: "Initiative 2", t: "Primary: choose a system other than Mecatol Rex that contains a planet you control. Each other player places a command token there. Then ready up to 2 exhausted planets. Secondary: spend a strategy token to ready up to 2 planets." },
+        { n: "3 Politics", k: "Initiative 3", t: "Primary: choose a player other than the speaker to gain the speaker token, draw 2 action cards and arrange the top 2 agendas. Secondary: spend a token to draw 2 action cards." },
+        { n: "4 Construction", k: "Initiative 4", t: "Primary: place 1 PDS or 1 Space Dock on a planet you control, then 1 PDS on a planet you control. Secondary: place a token in any system, then place a Space Dock or PDS on a planet you control there." },
+        { n: "5 Trade", k: "Initiative 5", t: "Primary: gain 3 trade goods, replenish commodities, and choose any number of players to use the secondary for free. Secondary: spend a token to replenish commodities." },
+        { n: "6 Warfare", k: "Initiative 6", t: "Primary: remove 1 of your command tokens from the board and gain 1, then redistribute your command sheet tokens. Secondary: spend a token to use Production of 1 space dock in your home system." },
+        { n: "7 Technology", k: "Initiative 7", t: "Primary: research 1 technology, then spend 6 resources to research 1 more. Secondary: spend a token and 4 resources to research 1 technology." },
+        { n: "8 Imperial", k: "Initiative 8", t: "Primary: score a public objective you qualify for, then gain 1 victory point if you control Mecatol Rex, otherwise draw a secret objective. Secondary: spend a token to draw a secret objective." }
+      ] }
+  ]
+};
+
+const SUBS = [["abilities", "Abilities"], ["units", "Units"], ["tech", "Technology"], ["leaders", "Leaders"], ["notes", "Notes and promissory"]];
+const el = (id) => document.getElementById(id);
+let current = "overview";
+let sub = "abilities";
+
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function buildRail() {
+  const rail = el("rail");
+  let html = `<button type="button" data-go="overview" style="--acc:#5b6b8c"><span class="bar"></span><span class="nm">Overview<span class="sub">Compare all 24</span></span></button>`;
+  html += `<button type="button" data-go="mechanics" style="--acc:${M.acc}"><span class="bar"></span><span class="nm">New mechanics<span class="sub">What the expansion adds</span></span></button>`;
+  F.forEach((f) => {
+    html += `<button type="button" data-go="${f.id}" style="--acc:${f.acc}"><span class="bar"></span><span class="nm">${esc(f.short)}<span class="sub">${esc(f.vibe)}</span></span></button>`;
+  });
+  html = html.replace(`<button type="button" data-go="${F[0].id}"`, `<p class="grp">Prophecy of Kings factions</p><button type="button" data-go="${F[0].id}"`);
+  html += `<p class="grp">Original factions</p>`;
+  B.forEach((f) => {
+    html += `<button type="button" class="compact" data-go="${f.id}" style="--acc:${f.acc}"><span class="bar"></span><span class="nm">${esc(f.short)}<span class="sub">${esc(f.vibe)}</span></span></button>`;
+  });
+  html += `<p class="hint">Use the left and right arrow keys to move between pages.</p>`;
+  rail.innerHTML = html;
+  rail.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-go]");
+    if (b) go(b.dataset.go);
+  });
+}
+
+function card(h, small, body, extra) {
+  return `<div class="card"><h3>${esc(h)}${small ? `<small>${esc(small)}</small>` : ""}</h3>${extra || ""}<p>${esc(body)}</p></div>`;
+}
+function statRow(u) {
+  const parts = Object.entries(u.s || {}).map(([k, v]) => `<span class="stat"><b>${k}</b>${v}</span>`);
+  if (u.x) parts.push(`<span class="stat">${esc(u.x)}</span>`);
+  return parts.length ? `<div class="stats">${parts.join("")}</div>` : "";
+}
+
+function renderSub(f) {
+  if (sub === "abilities") {
+    return `<p class="lead">Faction abilities are always on. Everything here comes from your faction sheet.</p>` + f.abilities.map((a) => card(a.n, "Ability", a.t)).join("");
+  }
+  if (sub === "units") {
+    return `<div class="grid2">` + f.units.map((u) => card(u.n, u.k, u.t, statRow(u))).join("") + `</div>`;
+  }
+  if (sub === "tech") {
+    return `<div class="grid2">` + f.techs.map((t) => card(t.n, t.k, t.t)).join("") + `</div>`;
+  }
+  if (sub === "leaders") {
+    return `<p class="lead">Agents are available from the start. Commanders and heroes unlock when you meet their condition.${f.grp === "base" ? " All three leaders are new in Prophecy of Kings." : ""}</p>` +
+      f.leaders.map((l) => card(l.n, l.r, l.t, `<div class="stats"><span class="stat"><b>Unlock</b>${esc(l.u)}</span></div>`)).join("");
+  }
+  return (f.newPoK ? `<div class="card"><h3>What Prophecy of Kings changed<small>Original faction</small></h3><p>${esc(f.newPoK)}</p></div>` : "") +
+    `<div class="card"><h3>How to play it<small>My read</small></h3><p>${esc(f.play)}</p></div>` +
+    `<div class="grid2">` + f.pn.map((p) => card(p.n, "Faction promissory note", p.t)).join("") + `</div>`;
+}
+
+function renderFaction(f) {
+  const tabs = SUBS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === sub}" data-sub="${k}">${l}</button>`).join("");
+  el("panel").style.setProperty("--acc", f.acc);
+  el("panel").innerHTML = `
+    <div class="hero">
+      <h2>${esc(f.name)}</h2>
+      <p class="tag">${esc(f.tag)}</p>
+      <div class="chips">
+        <span class="chip"><b>Home</b>${esc(f.home)}</span>
+        <span class="chip"><b>Commodities</b>${f.comm}</span>
+        <span class="chip acc"><b>Difficulty</b>${esc(f.diff)}</span>
+        ${f.grp === "base" ? `<span class="chip"><b>Faction</b>Original game</span>` : `<span class="chip"><b>Faction</b>Prophecy of Kings</span>`}
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="${esc(f.name)} sections">${tabs}</div>
+    <div class="body" id="body">${renderSub(f)}</div>`;
+  el("panel").querySelector(".tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-sub]");
+    if (!b) return;
+    sub = b.dataset.sub;
+    renderFaction(f);
+  });
+}
+
+function renderMechanics() {
+  const tabs = M.tabs.map((t) => `<button type="button" role="tab" aria-selected="${t.id === sub}" data-sub="${t.id}">${esc(t.label)}</button>`).join("");
+  const t = M.tabs.find((x) => x.id === sub) || M.tabs[0];
+  el("panel").style.setProperty("--acc", M.acc);
+  el("panel").innerHTML = `
+    <div class="hero">
+      <h2>New mechanics</h2>
+      <p class="tag">Everything Prophecy of Kings adds to the base game, one topic per tab.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Expansion mechanics">${tabs}</div>
+    <div class="body">
+      <p class="lead">${esc(t.intro)}</p>
+      <div class="grid2">${t.cards.map((c) => card(c.n, c.k, c.t)).join("")}</div>
+    </div>`;
+  el("panel").querySelector(".tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-sub]");
+    if (!b) return;
+    sub = b.dataset.sub;
+    renderMechanics();
+  });
+}
+
+function renderOverview() {
+  el("panel").style.setProperty("--acc", "#5b6b8c");
+  const mk = (list) => list.map((f) => `<tr>
+      <td><span class="dot" style="background:${f.acc}"></span><button type="button" data-go="${f.id}">${esc(f.short)}</button></td>
+      <td>${esc(f.vibe)}</td>
+      <td>${esc(f.diff)}</td>
+      <td>${esc(f.home)}</td>
+      <td>${f.comm}</td></tr>`).join("");
+  const tbl = (list) => `<div class="table-wrap"><table>
+        <thead><tr><th>Faction</th><th>Identity</th><th>Difficulty</th><th>Home system</th><th>Commodities</th></tr></thead>
+        <tbody>${mk(list)}</tbody>
+      </table></div>`;
+  el("panel").innerHTML = `
+    <div class="hero">
+      <h2>Overview</h2>
+      <p class="tag">Pick a faction from the list on the left, or click a name below. Each faction has five sections: abilities, units, technology, leaders and notes. The New mechanics page covers what the expansion adds to the game itself.</p>
+    </div>
+    <div class="body">
+      <p class="lead">Prophecy of Kings factions</p>
+      ${tbl(F)}
+      <p class="lead">Original factions</p>
+      ${tbl(B)}
+      <div class="picks">
+        <div class="pick"><h4>Easiest to learn</h4><p>Naaz-Rokha, Titans of Ul</p></div>
+        <div class="pick"><h4>Chaos</h4><p>Nomad, Vuil'raith Cabal</p></div>
+        <div class="pick"><h4>Politics and deals</h4><p>Argent Flight, Empyrean</p></div>
+        <div class="pick"><h4>Hardest to play well</h4><p>Mahact Gene-Sorcerers</p></div>
+      </div>
+      <p class="note">Rules text comes from the community <a href="https://scottmk.github.io/ti4-reference/factions/pok/argent">TI4 References</a> site and reflects current wording. Breakthrough cards belong to the Thunder's Edge expansion and are left out. Difficulty ratings and play notes are my own reading. Check unit stats against your faction sheets.</p>
+    </div>`;
+  el("panel").querySelectorAll("tbody").forEach((tb) => tb.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-go]");
+    if (b) go(b.dataset.go);
+  }));
+}
+
+function go(id) {
+  if (id !== "overview" && id !== "mechanics" && !ALL.some((f) => f.id === id)) id = "overview";
+  if (id !== current) sub = id === "mechanics" ? M.tabs[0].id : "abilities";
+  current = id;
+  if (location.hash !== "#" + id) location.hash = id;
+  document.querySelectorAll("#rail button[data-go]").forEach((b) => {
+    if (b.dataset.go === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  const f = ALL.find((x) => x.id === id);
+  if (f) renderFaction(f); else if (id === "mechanics") renderMechanics(); else renderOverview();
+  document.title = f ? f.name + " | PoK Faction Guide" : id === "mechanics" ? "New Mechanics | PoK Faction Guide" : "PoK Faction Guide";
+}
+
+window.addEventListener("hashchange", () => {
+  const id = location.hash.replace("#", "");
+  if (id !== current) go(id);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  if (e.target.closest && e.target.closest(".tabs")) return;
+  const ids = ["overview", "mechanics", ...ALL.map((f) => f.id)];
+  const i = ids.indexOf(current);
+  const n = e.key === "ArrowRight" ? Math.min(i + 1, ids.length - 1) : Math.max(i - 1, 0);
+  if (n !== i) go(ids[n]);
+});
+
+buildRail();
+go(location.hash.replace("#", "") || "overview");
+</script>
+</body>
+</html>
