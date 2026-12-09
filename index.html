@@ -145,6 +145,12 @@ td button { background: none; border: 0; padding: 0; font-family: var(--font-dis
   @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
 }
 .new-dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: #e5484d; vertical-align: middle; position: relative; top: -2px; }
+.tier { margin-bottom: 14px; }
+.tier h3 { font-family: var(--font-display); font-size: 0.95rem; margin: 0 0 6px; }
+.tier ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
+.tier button { width: 100%; text-align: left; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--acc); border-radius: 6px; padding: 8px 10px; }
+.tier button:hover { border-color: var(--acc); }
+.tier .num { color: var(--muted); margin-right: 6px; }
 </style>
 </head>
 <body>
@@ -1024,7 +1030,7 @@ function buildRail() {
   F.forEach((f) => {
     html += `<button type="button" data-go="${f.id}" style="--acc:${f.acc}"><span class="bar"></span><span class="nm">${esc(f.short)}<span class="sub">${esc(f.vibe)}</span></span></button>`;
   });
-  html = html.replace(`<button type="button" data-go="${F[0].id}"`, `<p class="grp">Prophecy of Kings factions</p><button type="button" data-go="${F[0].id}"`);
+  html = html.replace(`<button type="button" data-go="${F[0].id}"`, `<p class="grp">Factions</p><button type="button" data-go="ranking" style="--acc:#5b6b8c"><span class="bar"></span><span class="nm">Easiest to hardest<span class="sub">All 24 ranked</span></span></button><p class="grp">Prophecy of Kings factions</p><button type="button" data-go="${F[0].id}"`);
   html += `<p class="grp">Original factions</p>`;
   B.forEach((f) => {
     html += `<button type="button" class="compact" data-go="${f.id}" style="--acc:${f.acc}"><span class="bar"></span><span class="nm">${esc(f.short)}<span class="sub">${esc(f.vibe)}</span></span></button>`;
@@ -1114,6 +1120,35 @@ function renderPage(id) {
   });
 }
 
+// Easiest first. The order inside a tier is a judgment call too.
+const RANKS = [
+  ["Easy", ["sol", "l1z1x", "letnev", "sardakk", "saar", "naaz"]],
+  ["Easy to medium", ["titans"]],
+  ["Medium", ["hacan", "jolnar", "mentak", "muaat", "argent", "winnu", "naalu", "yssaril", "empyrean"]],
+  ["Medium to hard", ["xxcha", "cabal", "nomad"]],
+  ["Hard", ["yin", "arborec", "creuss", "nekro", "mahact"]]
+];
+
+function renderRanking() {
+  let num = 0;
+  const tiers = RANKS.map(([label, ids]) => `<div class="tier"><h3>${label}</h3><ol>` + ids.map((id) => {
+    const f = ALL.find((x) => x.id === id);
+    num += 1;
+    return `<li><button type="button" data-go="${f.id}" style="--acc:${f.acc}"><span class="num">${num}</span>${esc(f.short)}${f.grp === "base" ? "" : DOT}</button></li>`;
+  }).join("") + `</ol></div>`).join("");
+  el("panel").style.setProperty("--acc", "#5b6b8c");
+  el("panel").innerHTML = `
+    <div class="hero">
+      <h2>Easiest to hardest</h2>
+      <p class="tag">All 24 factions in order. Click one to open it. A red dot marks a Prophecy of Kings faction.</p>
+    </div>
+    <div class="body">
+      ${tiers}
+      <p class="note">These ratings are my own reading, not official. Experience at your table matters more than the order within a tier.</p>
+    </div>`;
+  el("panel").querySelectorAll(".tier button").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
+}
+
 function renderOverview() {
   el("panel").style.setProperty("--acc", "#5b6b8c");
   const mk = (list) => list.map((f) => `<tr>
@@ -1151,7 +1186,7 @@ function renderOverview() {
 }
 
 function go(id) {
-  if (id !== "overview" && id !== "mechanics" && !PAGES.includes(id) && !ALL.some((f) => f.id === id)) id = "overview";
+  if (id !== "overview" && id !== "mechanics" && id !== "ranking" && !PAGES.includes(id) && !ALL.some((f) => f.id === id)) id = "overview";
   if (id !== current) sub = id === "mechanics" ? M.tabs[0].id : GUIDES[id] ? GUIDES[id].tabs[0].id : "abilities";
   current = id;
   if (location.hash !== "#" + id) location.hash = id;
@@ -1159,8 +1194,8 @@ function go(id) {
     if (b.dataset.go === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   const f = ALL.find((x) => x.id === id);
-  if (f) renderFaction(f); else if (id === "mechanics" || GUIDES[id]) renderPage(id); else renderOverview();
-  document.title = f ? f.name + " | PoK Faction Guide" : GUIDES[id] ? GUIDES[id].title + " | PoK Faction Guide" : id === "mechanics" ? "New Mechanics | PoK Faction Guide" : "PoK Faction Guide";
+  if (f) renderFaction(f); else if (id === "mechanics" || GUIDES[id]) renderPage(id); else if (id === "ranking") renderRanking(); else renderOverview();
+  document.title = f ? f.name + " | PoK Faction Guide" : id === "ranking" ? "Easiest to Hardest | PoK Faction Guide" : GUIDES[id] ? GUIDES[id].title + " | PoK Faction Guide" : id === "mechanics" ? "New Mechanics | PoK Faction Guide" : "PoK Faction Guide";
 }
 
 window.addEventListener("hashchange", () => {
@@ -1171,7 +1206,7 @@ document.addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   if (e.target.closest && e.target.closest(".tabs")) return;
-  const ids = ["overview", ...PAGES, "mechanics", ...ALL.map((f) => f.id)];
+  const ids = ["overview", ...PAGES, "mechanics", "ranking", ...ALL.map((f) => f.id)];
   const i = ids.indexOf(current);
   const n = e.key === "ArrowRight" ? Math.min(i + 1, ids.length - 1) : Math.max(i - 1, 0);
   if (n !== i) go(ids[n]);
