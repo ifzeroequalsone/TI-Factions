@@ -151,7 +151,7 @@ td button { background: none; border: 0; padding: 0; font-family: var(--font-dis
 <div class="app">
   <header class="top">
     <h1>Prophecy of Kings Guide</h1>
-    <p>Twilight Imperium 4th Edition. New mechanics and all 24 factions, one screen each.</p>
+    <p>Twilight Imperium 4th Edition. Setup, turn flow, new mechanics and all 24 factions.</p>
   </header>
   <nav class="rail" id="rail" aria-label="Factions"></nav>
   <main class="panel" id="panel"></main>
@@ -906,6 +906,103 @@ const M = {
   ]
 };
 
+// Cards with neu:true are things Prophecy of Kings adds; they and their tabs get a red dot.
+const c = (n, k, t, neu) => ({ n, k, t, neu });
+const GUIDES = {
+  setup: { title: "Setup", sub: "Before the first turn", acc: "#2f8f8a",
+    tag: "How to get the game on the table, in order.",
+    tabs: [
+      { id: "table", label: "Galaxy and objectives", intro: "Shared setup. The rulebook has the full version, including map layouts for each player count.", cards: [
+        c("Speaker and factions", "Step 1", "Pick a Speaker at random. Choose or draft factions, and take each faction's sheet, home system and components."),
+        c("Build the galaxy", "Step 2", "Mecatol Rex goes in the center with the custodians token on it. Place home systems, then take turns placing the other system tiles. For a first game, use a suggested map from the rulebook."),
+        c("Decks", "Step 3", "Shuffle the action, agenda, secret objective and both public objective decks."),
+        c("Expansion cards", "Step 3", "Add the expansion cards to those decks. The expansion rulebook also lists a few base-game cards to remove.", true),
+        c("Exploration and relic decks", "Step 4", "Shuffle the cultural, hazardous, industrial and frontier exploration decks and the relic deck.", true),
+        c("Frontier tokens", "Step 5", "Place 1 frontier token in each system that has no planets.", true),
+        c("Set aside", "Step 6", "Keep the Wormhole Nexus, the Mirage token and the legendary planet ability cards nearby until needed.", true),
+        c("Public objectives", "Step 7", "Lay out 5 Stage I and 5 Stage II objectives facedown. The Speaker reveals the first 2 Stage I after players have their secret objectives.")
+      ] },
+      { id: "player", label: "Each player", intro: "What every player does before play starts.", cards: [
+        c("Starting units and tech", "Faction sheet", "Place the units listed on your sheet in your home system and take your starting technologies."),
+        c("Command tokens", "Command sheet", "Put 3 in your tactic pool, 3 in your fleet pool and 2 in your strategy pool."),
+        c("Planets and cards", "Components", "Take your home planet cards, your color's promissory notes and your faction promissory note."),
+        c("Secret objectives", "Cards", "Draw 2 and keep 1."),
+        c("Leaders", "New", "Take your agent, commander and hero. The agent is ready to use. The commander and hero stay locked until you meet their conditions.", true),
+        c("Mechs", "New", "Take your faction's mech card and mech pieces.", true),
+        c("Alliance", "Promissory note", "Take your color's Alliance promissory note. It lets another player use your commander once it is unlocked.", true)
+      ] }
+    ] },
+  flow: { title: "Turn flow", sub: "How a round plays", acc: "#b5651d",
+    tag: "The game runs in rounds: strategy, action, status, then agenda once Mecatol Rex has been claimed. First to 10 victory points wins.",
+    tabs: [
+      { id: "strategy", label: "1 Strategy", intro: "Players pick the strategy cards that set this round's turn order.", cards: [
+        c("Pick a card", "Step 1", "Starting with the Speaker and going clockwise, each player takes 1 strategy card. With 4 or fewer players, go around twice."),
+        c("Sweeten the rest", "Step 2", "The Speaker puts 1 trade good on each card nobody took."),
+        c("Turn order", "Step 3", "The number on your card is your initiative. Lowest goes first.")
+      ] },
+      { id: "action", label: "2 Action", intro: "Take one action per turn, in initiative order, until everyone has passed.", cards: [
+        c("Tactical action", "Move and fight", "Spend a tactic token to activate a system, then move, fight, invade and produce there."),
+        c("Strategic action", "Your strategy card", "Resolve the primary ability. Then each other player, clockwise, may use the secondary."),
+        c("Component action", "Anything marked Action", "Use a card or ability with an Action header, such as an action card, technology or faction ability."),
+        c("New component actions", "Expansion", "Heroes, some agents, relics, and turning 3 matching relic fragments into a relic.", true),
+        c("Passing", "End of your phase", "You can pass only after using your strategy card. Once passed you take no more turns, but you can still use other players' secondaries.")
+      ] },
+      { id: "tactical", label: "Tactical action", intro: "The steps of the most common action, in order.", cards: [
+        c("Activate", "Step 1", "Put a tactic token in a system that does not already hold one of yours."),
+        c("Move", "Step 2", "Move ships into the system, carrying fighters and ground forces. Then Space Cannon can fire at them."),
+        c("Space combat", "Step 3", "If two players have ships there: Anti-Fighter Barrage (first round), announce retreats, roll, assign hits, retreat. Repeat until one side is gone."),
+        c("Invasion", "Step 4", "Bombard, land ground forces, face Space Cannon Defense, then fight round by round for the planet."),
+        c("Explore", "After taking a planet", "When you gain control of a planet nobody controlled, draw from the exploration deck matching its trait.", true),
+        c("Frontier tokens", "Empty space", "With Dark Energy Tap or an ability that allows it, explore a frontier token where you have ships.", true),
+        c("Mechs", "Ground combat", "Mechs fight like ground forces, and most can Sustain Damage.", true),
+        c("Production", "Step 5", "Produce units with your space docks or other Production in the active system.")
+      ] },
+      { id: "status", label: "3 Status", intro: "Cleanup and scoring, in order.", cards: [
+        c("Score", "Step 1", "In initiative order, score up to 1 public and 1 secret objective."),
+        c("Reveal", "Step 2", "The Speaker reveals the next public objective. All Stage I come before any Stage II."),
+        c("Draw", "Step 3", "Each player draws 1 action card."),
+        c("Tokens", "Step 4", "Remove your command tokens from the board, gain 2 and redistribute your pools."),
+        c("Ready and repair", "Step 5", "Ready your cards and repair damaged units."),
+        c("Ready your agent", "Step 5", "Exhausted agents ready here along with your other cards.", true),
+        c("Return cards", "Step 6", "Hand back your strategy card.")
+      ] },
+      { id: "agenda", label: "4 Agenda", intro: "Politics. This phase starts only after the custodians token has been removed from Mecatol Rex.", cards: [
+        c("Unlocking it", "Custodians", "The first player to spend 6 influence to remove the token and land on Mecatol Rex gains 1 victory point."),
+        c("Vote", "Twice per phase", "Reveal an agenda. Starting left of the Speaker, players exhaust planets and cast their influence as votes. Resolve it, then do a second agenda."),
+        c("Ready planets", "End", "Ready your planets, then start the next strategy phase.")
+      ] }
+    ] },
+  tips: { title: "Rules to remember", sub: "For new players", acc: "#8a5cc2",
+    tag: "The rules that most often catch people out.",
+    tabs: [
+      { id: "move", label: "Moving and fighting", intro: "Check these before you commit a fleet.", cards: [
+        c("Locked fleets", "Movement", "Ships in a system that already has your command token cannot move out of it."),
+        c("Blockers", "Movement", "You cannot move through a system that holds another player's ships."),
+        c("Capacity", "Movement", "Fighters and ground forces need ships with capacity to carry them."),
+        c("Fleet pool", "Limits", "Your fleet pool caps the non-fighter ships you can have in any one system."),
+        c("Rolling", "Combat", "A die hits if it meets or beats the unit's combat value. Low numbers are good."),
+        c("Gravity rifts", "Risk", "Rifts add movement, but each ship passing through can be destroyed on a 1 to 3.")
+      ] },
+      { id: "economy", label: "Economy and trade", intro: "Money, votes and deals.", cards: [
+        c("Resources or influence", "Planets", "Exhausting a planet gives you one or the other, not both. Resources build, influence votes and buys command tokens."),
+        c("Trade goods", "Currency", "They can replace resources or influence, but they cannot be used to vote."),
+        c("Commodities", "Trade", "They are worth nothing until given to another player, when they become trade goods."),
+        c("Neighbors only", "Deals", "Outside the agenda phase, you trade only with neighbors, once per neighbor each turn."),
+        c("Cheap units", "Production", "Fighters and infantry cost 1 resource for 2."),
+        c("New planets", "Timing", "A planet you just took is exhausted until you ready it.")
+      ] },
+      { id: "score", label: "Scoring", intro: "The game is won on points, not conquest.", cards: [
+        c("Hold your home", "Public objectives", "You must control every planet in your home system to score public objectives."),
+        c("One of each", "Status phase", "At most 1 public and 1 secret per status phase."),
+        c("Secret limit", "Cards", "You can have no more than 3 secret objectives, scored and unscored together."),
+        c("Instant win", "Endgame", "The game ends the moment someone reaches the target score. Initiative order decides ties in the status phase."),
+        c("Hero unlock", "3 objectives", "Scoring your third objective unlocks your hero. Heroes are strong and usually used once.", true),
+        c("Commander unlock", "Faction goal", "Check your commander's condition early. It is often easy to meet and stays useful all game.", true)
+      ] }
+    ] }
+};
+const PAGES = ["setup", "flow", "tips"];
+
 const SUBS = [["abilities", "Abilities"], ["units", "Units"], ["tech", "Technology"], ["leaders", "Leaders"], ["notes", "Notes and promissory"]];
 const DOT = '<span class="new-dot" role="img" aria-label="new in Prophecy of Kings" title="New in Prophecy of Kings"></span>';
 // Tabs with expansion content. PoK factions are wholly new, so their tabs are not marked.
@@ -919,6 +1016,10 @@ function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 function buildRail() {
   const rail = el("rail");
   let html = `<button type="button" data-go="overview" style="--acc:#5b6b8c"><span class="bar"></span><span class="nm">Overview<span class="sub">Compare all 24</span></span></button>`;
+  PAGES.forEach((id) => {
+    const g = GUIDES[id];
+    html += `<button type="button" data-go="${id}" style="--acc:${g.acc}"><span class="bar"></span><span class="nm">${g.title}<span class="sub">${g.sub}</span></span></button>`;
+  });
   html += `<button type="button" data-go="mechanics" style="--acc:${M.acc}"><span class="bar"></span><span class="nm">New mechanics<span class="sub">What the expansion adds</span></span></button>`;
   F.forEach((f) => {
     html += `<button type="button" data-go="${f.id}" style="--acc:${f.acc}"><span class="bar"></span><span class="nm">${esc(f.short)}<span class="sub">${esc(f.vibe)}</span></span></button>`;
@@ -936,8 +1037,8 @@ function buildRail() {
   });
 }
 
-function card(h, small, body, extra) {
-  const dot = small && small.includes("new in PoK") ? DOT : "";
+function card(h, small, body, extra, neu) {
+  const dot = neu || (small && small.includes("new in PoK")) ? DOT : "";
   return `<div class="card"><h3>${esc(h)}${dot}${small ? `<small>${esc(small)}</small>` : ""}</h3>${extra || ""}<p>${esc(body)}</p></div>`;
 }
 function statRow(u) {
@@ -989,25 +1090,27 @@ function renderFaction(f) {
   });
 }
 
-function renderMechanics() {
-  const tabs = M.tabs.map((t) => `<button type="button" role="tab" aria-selected="${t.id === sub}" data-sub="${t.id}">${esc(t.label)}${t.id === "strategy" ? "" : DOT}</button>`).join("");
-  const t = M.tabs.find((x) => x.id === sub) || M.tabs[0];
-  el("panel").style.setProperty("--acc", M.acc);
+function renderPage(id) {
+  const g = GUIDES[id] || { title: "New mechanics", tag: "Everything Prophecy of Kings adds to the base game, one topic per tab.", acc: M.acc, tabs: M.tabs };
+  const isNew = (t) => (id === "mechanics" ? t.id !== "strategy" : t.cards.some((x) => x.neu));
+  const tabs = g.tabs.map((t) => `<button type="button" role="tab" aria-selected="${t.id === sub}" data-sub="${t.id}">${esc(t.label)}${isNew(t) ? DOT : ""}</button>`).join("");
+  const t = g.tabs.find((x) => x.id === sub) || g.tabs[0];
+  el("panel").style.setProperty("--acc", g.acc);
   el("panel").innerHTML = `
     <div class="hero">
-      <h2>New mechanics</h2>
-      <p class="tag">Everything Prophecy of Kings adds to the base game, one topic per tab.</p>
+      <h2>${g.title}</h2>
+      <p class="tag">${g.tag}</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Expansion mechanics">${tabs}</div>
+    <div class="tabs" role="tablist" aria-label="${g.title} sections">${tabs}</div>
     <div class="body">
       <p class="lead">${esc(t.intro)}</p>
-      <div class="grid2">${t.cards.map((c) => card(c.n, c.k, c.t)).join("")}</div>
+      <div class="grid2">${t.cards.map((c) => card(c.n, c.k, c.t, "", c.neu)).join("")}</div>
     </div>`;
   el("panel").querySelector(".tabs").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-sub]");
     if (!b) return;
     sub = b.dataset.sub;
-    renderMechanics();
+    renderPage(id);
   });
 }
 
@@ -1048,16 +1151,16 @@ function renderOverview() {
 }
 
 function go(id) {
-  if (id !== "overview" && id !== "mechanics" && !ALL.some((f) => f.id === id)) id = "overview";
-  if (id !== current) sub = id === "mechanics" ? M.tabs[0].id : "abilities";
+  if (id !== "overview" && id !== "mechanics" && !PAGES.includes(id) && !ALL.some((f) => f.id === id)) id = "overview";
+  if (id !== current) sub = id === "mechanics" ? M.tabs[0].id : GUIDES[id] ? GUIDES[id].tabs[0].id : "abilities";
   current = id;
   if (location.hash !== "#" + id) location.hash = id;
   document.querySelectorAll("#rail button[data-go]").forEach((b) => {
     if (b.dataset.go === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   const f = ALL.find((x) => x.id === id);
-  if (f) renderFaction(f); else if (id === "mechanics") renderMechanics(); else renderOverview();
-  document.title = f ? f.name + " | PoK Faction Guide" : id === "mechanics" ? "New Mechanics | PoK Faction Guide" : "PoK Faction Guide";
+  if (f) renderFaction(f); else if (id === "mechanics" || GUIDES[id]) renderPage(id); else renderOverview();
+  document.title = f ? f.name + " | PoK Faction Guide" : GUIDES[id] ? GUIDES[id].title + " | PoK Faction Guide" : id === "mechanics" ? "New Mechanics | PoK Faction Guide" : "PoK Faction Guide";
 }
 
 window.addEventListener("hashchange", () => {
@@ -1068,7 +1171,7 @@ document.addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   if (e.target.closest && e.target.closest(".tabs")) return;
-  const ids = ["overview", "mechanics", ...ALL.map((f) => f.id)];
+  const ids = ["overview", ...PAGES, "mechanics", ...ALL.map((f) => f.id)];
   const i = ids.indexOf(current);
   const n = e.key === "ArrowRight" ? Math.min(i + 1, ids.length - 1) : Math.max(i - 1, 0);
   if (n !== i) go(ids[n]);
