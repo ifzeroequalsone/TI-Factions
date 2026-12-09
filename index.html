@@ -98,7 +98,7 @@ main.panel { background: var(--surface); border: 1px solid var(--line); border-r
 .chip b { font-weight: 600; color: var(--muted); margin-right: 4px; }
 .chip.acc { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, var(--surface)); }
 
-.tabs { display: flex; gap: 2px; padding: 0 12px; border-bottom: 1px solid var(--line); overflow-x: auto; background: var(--surface-2); }
+.tabs { display: flex; gap: 2px; padding: 0 12px; border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; background: var(--surface-2); }
 .tabs button { background: none; border: 0; padding: 12px 14px; font-weight: 500; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; margin-bottom: -1px; }
 .tabs button:hover { color: var(--ink); }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--acc); font-weight: 600; }
@@ -144,6 +144,7 @@ td button { background: none; border: 0; padding: 0; font-family: var(--font-dis
   .body { animation: fade 0.18s ease-out; }
   @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
 }
+.new-dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: #e5484d; vertical-align: middle; position: relative; top: -2px; }
 </style>
 </head>
 <body>
@@ -906,6 +907,9 @@ const M = {
 };
 
 const SUBS = [["abilities", "Abilities"], ["units", "Units"], ["tech", "Technology"], ["leaders", "Leaders"], ["notes", "Notes and promissory"]];
+const DOT = '<span class="new-dot" role="img" aria-label="new in Prophecy of Kings" title="New in Prophecy of Kings"></span>';
+// Tabs with expansion content. PoK factions are wholly new, so their tabs are not marked.
+const NEW_SUBS = ["units", "leaders", "notes"];
 const el = (id) => document.getElementById(id);
 let current = "overview";
 let sub = "abilities";
@@ -924,7 +928,7 @@ function buildRail() {
   B.forEach((f) => {
     html += `<button type="button" class="compact" data-go="${f.id}" style="--acc:${f.acc}"><span class="bar"></span><span class="nm">${esc(f.short)}<span class="sub">${esc(f.vibe)}</span></span></button>`;
   });
-  html += `<p class="hint">Use the left and right arrow keys to move between pages.</p>`;
+  html += `<p class="hint"><span class="new-dot" style="margin:0 6px 0 0"></span>New in Prophecy of Kings</p><p class="hint">Use the left and right arrow keys to move between pages.</p>`;
   rail.innerHTML = html;
   rail.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-go]");
@@ -933,7 +937,8 @@ function buildRail() {
 }
 
 function card(h, small, body, extra) {
-  return `<div class="card"><h3>${esc(h)}${small ? `<small>${esc(small)}</small>` : ""}</h3>${extra || ""}<p>${esc(body)}</p></div>`;
+  const dot = small && small.includes("new in PoK") ? DOT : "";
+  return `<div class="card"><h3>${esc(h)}${dot}${small ? `<small>${esc(small)}</small>` : ""}</h3>${extra || ""}<p>${esc(body)}</p></div>`;
 }
 function statRow(u) {
   const parts = Object.entries(u.s || {}).map(([k, v]) => `<span class="stat"><b>${k}</b>${v}</span>`);
@@ -961,7 +966,7 @@ function renderSub(f) {
 }
 
 function renderFaction(f) {
-  const tabs = SUBS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === sub}" data-sub="${k}">${l}</button>`).join("");
+  const tabs = SUBS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === sub}" data-sub="${k}">${l}${f.grp === "base" && NEW_SUBS.includes(k) ? DOT : ""}</button>`).join("");
   el("panel").style.setProperty("--acc", f.acc);
   el("panel").innerHTML = `
     <div class="hero">
@@ -985,7 +990,7 @@ function renderFaction(f) {
 }
 
 function renderMechanics() {
-  const tabs = M.tabs.map((t) => `<button type="button" role="tab" aria-selected="${t.id === sub}" data-sub="${t.id}">${esc(t.label)}</button>`).join("");
+  const tabs = M.tabs.map((t) => `<button type="button" role="tab" aria-selected="${t.id === sub}" data-sub="${t.id}">${esc(t.label)}${t.id === "strategy" ? "" : DOT}</button>`).join("");
   const t = M.tabs.find((x) => x.id === sub) || M.tabs[0];
   el("panel").style.setProperty("--acc", M.acc);
   el("panel").innerHTML = `
